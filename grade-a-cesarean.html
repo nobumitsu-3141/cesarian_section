@@ -176,6 +176,11 @@
   .chk li b { color: var(--ink); }
   .profile { background: var(--mile-bg); border: 1px solid var(--mile-line); border-radius: 14px; padding: 15px 18px; margin: 0 0 18px; font-size: 14px; color: var(--ink); }
   .profile b { color: var(--mile); }
+  .guardbox { border: 2px solid var(--crit); border-radius: 14px; padding: 16px 18px; background: var(--crit-bg); margin-top: 4px; }
+  .guardbox .lead { font-size: 13.5px; color: var(--ink); margin: 0 0 12px; }
+  .guardbox ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink); }
+  .guardbox ol li { padding-left: 4px; }
+  .guardbox ol li b { color: var(--crit); }
 
   /* Bottleneck cards */
   .bn { display: grid; gap: 14px; margin-top: 6px; }
@@ -449,31 +454,7 @@ gantt
     児娩出 ≈T+35(30分超過)     :milestone, 00:35, 0m
       </pre>
     </div>
-    <p class="cap">麻酔科医・手術室看護師の到着待ちがクリティカルパスを支配。患者準備・搬送を先行させても麻酔開始が参集完了まで動けず、娩出がT+35〜45に膨張して30分ルールを超過する。</p>
-
-    <p class="scn"><span class="tg fix">対策後</span>時間外 · 緩和策あり — 30分以内に回復</p>
-    <div class="diagram">
-      <pre class="mermaid">
-gantt
-    title 【時間外】緩和策あり — 30分以内に回復
-    dateFormat HH:mm
-    axisFormat %M分
-    section 指令
-    グレードA宣言 T+0            :milestone, 00:00, 0m
-    section 参集(短縮)
-    麻酔科医(院内当直)         :00:00, 3m
-    手術室看護師(院内当直)     :00:00, 3m
-    section 産科・病棟
-    患者準備                     :00:00, 5m
-    手術室へ搬送(先行)         :crit, 00:05, 5m
-    section 手術室
-    麻酔導入(RSI)              :crit, 00:10, 5m
-    執刀〜児娩出                 :crit, 00:15, 5m
-    児娩出 ≈T+20                 :milestone, 00:20, 0m
-    予備                         :00:20, 10m
-      </pre>
-    </div>
-    <p class="cap"><b style="color:var(--mile)">院内当直化</b>・<b style="color:var(--mile)">患者の先行搬送(麻酔準備と完全並行)</b>・<b style="color:var(--mile)">当直産科医が2人目を待たず開始</b>で参集の律速を解消。娩出はT+20前後に戻り、時間外こそ体制整備の効果が最大。</p>
+    <p class="cap">麻酔科医・手術室看護師の到着待ちがクリティカルパスを支配。患者準備・搬送を先行させても麻酔開始が参集完了まで動けず、娩出がT+35〜45に膨張して30分ルールを超過する。<b>貴施設の実データ版(全員オンコール・到着20分)の詳細タイムラインは §10 を参照。</b></p>
   </section>
 
   <section>
@@ -629,79 +610,100 @@ flowchart LR
   <section>
     <h2><span class="num">10</span>自施設向けカスタム設計 — 小規模・全員オンコール・OR2階/産科4階</h2>
     <div class="profile">
-      <b>前提プロフィール:</b> 分娩 月2〜3件(年24〜36件)/手術室スタッフ(麻酔科医・手術室看護師)は<b>全員オンコール(自宅待機)</b>/手術室=2階・産科病棟=4階(<b>縦搬送・エレベーター必須</b>)。
+      <b>前提プロフィール:</b> 分娩 月2〜3件/<b>産婦人科医は1名・オンコール(この医師のグレードA宣言が起点)</b>/麻酔科医・手術室看護師×2・外科応援・小児科もオンコール(自宅から約20分)/手術室=2階・産科病棟=4階(<b>縦搬送・エレベーター必須</b>)。
     </div>
-    <p class="sub">この環境では §08 の「🥇参集」と「🥈搬送」が<b>常に同時に</b>効く。院内当直化は人員的に非現実的なので、短縮策は<b>オンコールの早期起動</b>と<b>患者の先行搬送</b>に集約される。</p>
-
-    <p class="scn"><span class="tg out">時間外</span>全員オンコール + 4F→2F搬送(到着25分と仮定)</p>
-    <div class="diagram">
-      <pre class="mermaid">
-gantt
-    title 【自施設・時間外】オンコール到着が全体を支配
-    dateFormat HH:mm
-    axisFormat %M分
-    section 指令
-    グレードA宣言(当直産科医)      :milestone, 00:00, 0m
-    section オンコール参集(自宅→2F)
-    麻酔科医の到着                    :crit, 00:00, 25m
-    手術室看護師の到着                :crit, 00:00, 25m
-    section 産科・病棟(4F・先行)
-    当直で患者準備                    :00:00, 8m
-    EV確保・4F→2F搬送                :00:08, 7m
-    section 手術室(2F)
-    産科医が消毒・ドレープ            :00:15, 10m
-    麻酔導入(RSI)                   :crit, 00:25, 5m
-    執刀〜児娩出                      :crit, 00:30, 5m
-    児娩出 ≈T+35(要短縮)           :milestone, 00:35, 0m
-      </pre>
-    </div>
-    <p class="cap">到着25分ならDDI≈35分。<b style="color:var(--crit)">30分以内は「到着≤15分」でなければ届かない</b>。鍵は到着時間そのものの短縮=早期起動。(貴院想定:到着〜25分)</p>
+    <p class="sub">全員オンコールのため<b>「宣言 → 各人が約20分で院内到着 → そこから準備 → 娩出」</b>が現実。到着20分がある限り DDI は概ね <b>33〜35分</b>。理想シナリオは載せず、<b>この通り動けば娩出まで行ける実行手順</b>に振り切る。</p>
 
     <p class="scn"><span class="tg out">6名+麻酔科医</span>時間外の実メンバーと役割</p>
     <div class="tbl">
       <table>
         <thead><tr><th>担当</th><th>在院/参集</th><th>主な動き</th></tr></thead>
         <tbody>
-          <tr><td><b>産婦人科医 ×1</b></td><td>在院(当直)※</td><td>宣言・母児評価・<b>第1術者</b>・執刀</td></tr>
-          <tr><td><b>麻酔科医 ×1</b></td><td>オンコール(〜25分)</td><td>全身麻酔RSI・気道・循環(到着即導入)</td></tr>
-          <tr><td><b>外科応援 ×1</b></td><td>オンコール(〜25分)</td><td><b>第2術者</b>(開腹補助・止血)</td></tr>
-          <tr><td><b>助産師 ×1</b></td><td>在院</td><td>①連絡→②搬送(OBと4F→2F)→③児受け取り・記録</td></tr>
-          <tr><td><b>手術室ナース ×2</b></td><td>オンコール(〜25分)</td><td>①器械出し ②外回り・記録</td></tr>
-          <tr><td><b>小児科 ×1</b></td><td>オンコール(〜25分)</td><td>新生児蘇生(NCPR)・ウォーマー</td></tr>
+          <tr><td><b>産婦人科医 ×1</b></td><td>オンコール・<b>宣言者</b></td><td>グレードA宣言(起点)・<b>第1術者</b>・執刀</td></tr>
+          <tr><td><b>麻酔科医 ×1</b></td><td>オンコール(約20分)</td><td>到着後 全身麻酔RSI・気道・循環</td></tr>
+          <tr><td><b>外科応援 ×1</b></td><td>オンコール(約20分)</td><td>到着後 <b>第2術者</b>(開腹補助・止血)</td></tr>
+          <tr><td><b>助産師 ×1</b></td><td>在院</td><td>母体準備・4F→2F搬送・児受け取り(在院で先行)</td></tr>
+          <tr><td><b>手術室ナース ×2</b></td><td>オンコール(約20分)</td><td>到着後 ①器械出し ②外回り・記録</td></tr>
+          <tr><td><b>小児科 ×1</b></td><td>オンコール(約20分)</td><td>到着後 新生児蘇生(NCPR)・ウォーマー</td></tr>
+          <tr><td><b>警備</b></td><td>在院</td><td><b>参集コール(下記)</b>・エレベーター確保</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cap">※ <b>産婦人科医が当直(在院)かオンコールかで大きく変わる</b>。オンコールだと宣言・初期対応まで到着待ちになり更に厳しい → 産科の院内当直化が最優先。<b>助産師1名に連絡・搬送・新生児が集中</b>するため、連絡は一斉配信で秒で終え、OR到着後の新生児介助は小児科/外回りNsへ分担。</p>
+    <p class="cap"><b>助産師1名に母体準備・搬送・新生児が集中</b>するのが弱点。搬送はOR到着前に在院で済ませ、児受け取りは小児科到着後に任せる。</p>
 
-    <div class="bn">
-      <div class="item">
-        <div class="rank"><span class="medal">🥇</span><h3>オンコール到着(最大・必発)</h3></div>
-        <p class="fix"><b>対策 ▸</b> <b>早期スタンバイ/予告コール</b>:CTG悪化・ハイリスク分娩など「グレードBになりそう」な段階でオンコール者へ予告し来院/近接待機。宣言を待たないこの一手が最も効く。/ 居住地・実到着分数を名簿化し近い人を一次呼び出し。/ 電話ツリーでなく一斉配信で同時起動。</p>
-      </div>
-      <div class="item two">
-        <div class="rank"><span class="medal">🥈</span><h3>4F→2F 縦搬送(必発)</h3></div>
-        <p class="fix"><b>対策 ▸</b> <b>エレベーター緊急確保の手順化</b>(宣言と同時に当直看護補助/警備がEVを4Fに呼び戻し・専有)。<b>患者先行搬送</b>(麻酔科到着を待たず当直産科医付き添いで即2Fへ、到着までに消毒・ドレープを済ませ到着即執刀)。</p>
-      </div>
-      <div class="item three">
-        <div class="rank"><span class="medal">🔁</span><h3>稀少性(グレードAは年数件以下)</h3></div>
-        <p class="fix"><b>対策 ▸</b> 手順が身につかないため<b>半年〜年1回の多職種シミュレーション</b>と物品定位置化(§07)で維持。原則RSIで到着即導入。適応判断:グレードAは搬送の余裕がなく原則自施設、発生前ハイリスク段階での母体搬送は別途検討。</p>
-      </div>
-    </div>
-
-    <p class="scn"><span class="tg in">連絡</span>小規模・夜間版の連絡系統(当直産科医+当直助産師+当直看護師)</p>
+    <p class="scn"><span class="tg out">詳細</span>時間外タイムライン(到着20分)— 宣言→参集→準備→娩出</p>
     <div class="tbl">
       <table>
-        <thead><tr><th>起動先</th><th>誰が</th><th>連絡方法</th></tr></thead>
+        <thead><tr><th>時刻</th><th>担当</th><th>動き</th></tr></thead>
         <tbody>
-          <tr><td>オンコール一斉(麻酔科医・手術室Ns×2)</td><td>当直助産師</td><td>一斉配信/順次架電〔番号〕</td></tr>
-          <tr><td>第2術者=外科応援医(オンコール)</td><td>当直助産師</td><td>〔携帯〕</td></tr>
-          <tr><td>小児科(オンコール)=新生児蘇生</td><td>当直助産師</td><td>〔携帯/内線〕</td></tr>
-          <tr><td>検査・輸血(当直技師)</td><td>当直看護師</td><td>〔PHS〕</td></tr>
-          <tr><td>EV確保・動線(警備/当直事務)</td><td>当直看護補助</td><td>〔内線〕</td></tr>
+          <tr><td><b>T+0</b></td><td>産婦人科医</td><td><b>グレードA宣言</b>(母児評価済)。助産師・警備へ即指示。時刻を記録</td></tr>
+          <tr><td>T+0〜1</td><td>警備</td><td><b>参集コール開始</b>(手術室NS→麻酔科→小児科→検査部→放射線科)</td></tr>
+          <tr><td>T+0〜3</td><td>産科医・助産師</td><td>静脈路確保・母体モニタ・酸素、家族へ一言</td></tr>
+          <tr><td>T+3〜10</td><td>助産師</td><td><b>EV確保 → 4F→2F 患者搬送</b> → 手術台へ</td></tr>
+          <tr><td>T+10〜18</td><td>産科医</td><td>手術室で消毒・ドレープ準備(できる範囲まで先行)</td></tr>
+          <tr><td><b>T+20</b></td><td>麻酔科・NS×2・小児科・外科応援</td><td><b>院内到着</b>(自宅から約20分)</td></tr>
+          <tr><td>T+20〜27</td><td>手術室NS×2</td><td>器械展開・カウント</td></tr>
+          <tr><td>T+20〜25</td><td>麻酔科医 / 小児科医</td><td>麻酔器チェック・RSI準備 / ウォーマー予熱</td></tr>
+          <tr><td><b>T+25〜28</b></td><td>麻酔科医</td><td><b>麻酔導入(RSI)</b></td></tr>
+          <tr><td>T+28〜30</td><td>全員</td><td>最終消毒・ドレープ・タイムアウト</td></tr>
+          <tr><td>T+30〜33</td><td>産科医+外科応援</td><td><b>執刀</b></td></tr>
+          <tr><td><b>T+33〜35</b></td><td>産科医</td><td>👶 <b>児娩出</b> → 小児科へ(NCPR)</td></tr>
+          <tr><td>以降</td><td>産科医</td><td>胎盤娩出・止血・閉腹(必要時 輸血)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cap">〔 〕は実番号・実到着分数を記入して確定版に。宣言者=当直産科医、連絡係=当直助産師。</p>
+    <div class="diagram">
+      <pre class="mermaid">
+gantt
+    title 【自施設・時間外】宣言→約20分で参集→準備→娩出 T+33
+    dateFormat HH:mm
+    axisFormat %M分
+    section 産科医 在院 宣言者
+    グレードA宣言                :milestone, 00:00, 0m
+    静脈路・モニタ・酸素          :00:00, 3m
+    消毒・ドレープ準備            :00:10, 8m
+    section 警備
+    参集コール5件                :crit, 00:00, 3m
+    EV確保                       :00:00, 3m
+    section 助産師 在院
+    4F-2F 患者搬送               :00:03, 7m
+    section 参集 自宅から約20分
+    麻酔科・NS2名・小児科・外科 到着 :crit, 00:00, 20m
+    section 手術室 到着後
+    器械展開・カウント            :00:20, 7m
+    麻酔器チェック・RSI準備        :00:20, 5m
+    麻酔導入 RSI                  :crit, 00:25, 3m
+    消毒・タイムアウト            :00:28, 2m
+    執刀〜児娩出                  :crit, 00:30, 5m
+    児娩出 T+33〜35              :milestone, 00:33, 0m
+      </pre>
+    </div>
+    <p class="cap"><b>到着20分が全体を決める。</b>在院の産科医・助産師が搬送と術野準備を先行しても、麻酔導入は到着後にしか始められないため娩出は <b>T+33〜35</b>。さらに縮める現実的な一手は「グレードBになりそう」な段階での<b>早期予告コール</b>(宣言前にオンコール者を起動)。</p>
+
+    <p class="scn"><span class="tg out">警備専用</span>参集コール手順 — これだけやればOK</p>
+    <div class="guardbox">
+      <p class="lead">産科医から「<b>グレードA、参集コールお願いします</b>」と言われたら、①〜⑤に<b>上から順に電話</b>。1件つながらなくても<b>止まらず次へ</b>、最後にかけ直す。</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>順</th><th>かける先</th><th>PHS/電話</th><th>言うこと(このまま読む)</th></tr></thead>
+          <tbody>
+            <tr><td>①</td><td>手術室ナース</td><td>〔　　　〕</td><td>「グレードA帝王切開です。至急、手術室へ2名お願いします」</td></tr>
+            <tr><td>②</td><td>麻酔科医</td><td>〔　　　〕</td><td>「グレードA帝王切開です。至急、手術室へお願いします」</td></tr>
+            <tr><td>③</td><td>小児科医</td><td>〔　　　〕</td><td>「グレードA帝王切開です。至急、手術室へお願いします」</td></tr>
+            <tr><td>④</td><td>検査部</td><td>〔　　　〕</td><td>「グレードA帝王切開です。至急、輸血と採血の準備をお願いします」</td></tr>
+            <tr><td>⑤</td><td>放射線科</td><td>〔　　　〕</td><td>「グレードA帝王切開です。至急、待機をお願いします」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol>
+        <li><b>①→②→③→④→⑤の順に、止まらず全部かける</b>(つながらなくても次へ)。</li>
+        <li>言うことは枠を<b>そのまま読む</b>。「<b>グレードA帝王切開・至急・手術室</b>」が伝わればOK。</li>
+        <li>全部かけ終わったら、<b>つながらなかった所へもう一度</b>かける。</li>
+        <li>電話が終わったら、<b>エレベーターを2階に呼び戻して押さえる</b>(4階の患者を2階手術室へ。他階で使わせない)。</li>
+        <li>迷ったら<b>産科医か助産師に「誰がまだ来ていないか」を聞く</b>。</li>
+      </ol>
+    </div>
+    <p class="cap">〔 〕にPHS/電話番号を記入すれば、そのまま警備室に掲示できる。</p>
   </section>
 
   <section>
