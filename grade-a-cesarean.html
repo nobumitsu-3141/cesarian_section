@@ -168,6 +168,12 @@
   .tg.in { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
   .tg.out { background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-line); }
   .tg.fix { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
+  .grp { font-weight: 750; font-size: 14.5px; margin: 22px 0 8px; display: flex; align-items: center; gap: 9px; }
+  .grp .gi { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
+  .chk { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .chk li { position: relative; padding: 9px 14px 9px 38px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; box-shadow: var(--shadow); color: var(--ink-soft); }
+  .chk li::before { content: "\2610"; position: absolute; left: 13px; top: 8px; font-size: 16px; color: var(--mile); }
+  .chk li b { color: var(--ink); }
 
   /* Bottleneck cards */
   .bn { display: grid; gap: 14px; margin-top: 6px; }
@@ -271,49 +277,49 @@
         <div class="time">T+0</div>
         <div class="body"><div class="card">
           <p class="t">🔴 グレードA宣言 <span class="badge mileb">DDI起点</span></p>
-          <p class="n">院内一斉放送・緊急コール。1本のコールで全部署を同時招集。宣言時刻を必ず記録。</p>
+          <p class="n">院内一斉放送・緊急コール。1本のコールで全部署を同時招集。宣言時刻を必ず記録。<b>主担当:産科医A(宣言者)</b>。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+2</div>
         <div class="body"><div class="card">
           <p class="t">全部署への連絡完了 <span class="badge goal">区間 2分</span></p>
-          <p class="n">手術室・麻酔科・小児科/NICU・検査/輸血部・応援スタッフをワンコールで同時起動。</p>
+          <p class="n">手術室・麻酔科・新生児科/NICU・検査/輸血部・応援スタッフをワンコールで同時起動(→⑤)。<b>主担当:連絡係(リーダー助産師)</b>。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+5</div>
         <div class="body"><div class="card">
           <p class="t">病棟・分娩室を出発 <span class="badge goal">区間 3分</span></p>
-          <p class="n">省ける準備は省く。剃毛・膀胱カテーテルは省略、または手術室で。文書同意は事後補完。</p>
+          <p class="n">省ける準備は省く。更衣不要・剃毛・膀胱カテは省略。同意書は事前署名分を使用。<b>主担当:助産師②(搬送)</b>。</p>
         </div></div>
       </div>
       <div class="step crit">
         <div class="time">T+10</div>
         <div class="body"><div class="card">
           <p class="t">手術室入室 <span class="badge critb">区間 5分 · 律速</span></p>
-          <p class="n">申し送りは移動中に完了。距離・エレベーター待ちが物理的ロスになりやすい。</p>
+          <p class="n">申し送りは移動中に完了。距離・エレベーター待ちが物理的ロスになりやすい。<b>主担当:手術室看護師②(外回り)</b>。</p>
         </div></div>
       </div>
       <div class="step crit">
         <div class="time">T+13–15</div>
         <div class="body"><div class="card">
           <p class="t">麻酔導入完了 <span class="badge critb">区間 3–5分 · 律速</span></p>
-          <p class="n">原則 全身麻酔・迅速導入(RSI)。区域麻酔の再穿刺は大きな時間ロス要因。</p>
+          <p class="n">原則 全身麻酔・迅速導入(RSI)。区域麻酔の再穿刺は大きな時間ロス要因。<b>主担当:麻酔科医+麻酔補助</b>。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+15–20</div>
         <div class="body"><div class="card">
           <p class="t">執刀開始 <span class="badge goal">区間 2分</span></p>
-          <p class="n">消毒・ドレーピングは最小限。</p>
+          <p class="n">消毒・ドレーピングは最小限。<b>主担当:産科医A(第1術者)</b>。</p>
         </div></div>
       </div>
       <div class="step mile">
         <div class="time">T+20〜<br>(上限30)</div>
         <div class="body"><div class="card">
           <p class="t">👶 児娩出 <span class="badge mileb">執刀から2–5分</span></p>
-          <p class="n">娩出後は新生児蘇生(NCPR)チームへ即引き渡し。理想はT+20前後、上限がT+30。</p>
+          <p class="n">娩出後は新生児蘇生(NCPR)へ即引き渡し。理想はT+20前後、上限がT+30。<b>主担当:産科医A/B → 新生児科医</b>。</p>
         </div></div>
       </div>
     </div>
@@ -328,12 +334,12 @@ flowchart TD
     START["異常の察知&lt;br/&gt;遷延徐脈・常位胎盤早期剥離・臍帯脱出・子宮破裂 など"]
     JUDGE{"産科医の判断&lt;br/&gt;生命に直接の危険があるか"}
     OTHER["グレードB/C として対応&lt;br/&gt;または厳重な経過観察"]
-    DECLARE["🔴 グレードA宣言&lt;br/&gt;院内一斉放送・緊急コール&lt;br/&gt;1本のコールで全部署を同時招集&lt;br/&gt;⏱ T+0(宣言時刻を記録)"]
+    DECLARE["🔴 グレードA宣言(産科医A)&lt;br/&gt;『グレードA、○番OR』と声出し&lt;br/&gt;連絡係へ即伝達・時刻記録&lt;br/&gt;⏱ T+0(DDI起点)"]
 
-    subgraph NOTIFY["各方面への同時連絡 ⏱ T+0〜2分"]
+    subgraph NOTIFY["連絡係が1アクションで同時起動 ⏱ T+0〜2分(→⑤)"]
         N1["手術室&lt;br/&gt;部屋の確保・専用セット展開"]
         N2["麻酔科医&lt;br/&gt;参集・全身麻酔(RSI)準備"]
-        N3["小児科・NICU&lt;br/&gt;新生児蘇生チーム参集"]
+        N3["新生児科・NICU&lt;br/&gt;蘇生チーム参集・ウォーマー予熱"]
         N4["検査部・輸血部&lt;br/&gt;交差適合試験・O型RhD陰性血"]
         N5["応援スタッフ&lt;br/&gt;産科医2人目・助産師・看護師"]
     end
@@ -344,12 +350,12 @@ flowchart TD
         P3["子宮左方移動・酸素&lt;br/&gt;剃毛・膀胱カテは省略/術室で"]
     end
 
-    DEPART["病棟・分娩室 出発&lt;br/&gt;⏱ T+5"]
+    DEPART["病棟・分娩室 出発&lt;br/&gt;助産師②が搬送 ⏱ T+5"]
     ENTER["手術室入室 ⏱ T+10&lt;br/&gt;申し送りは移動中に完了"]
     ANES["麻酔導入(原則RSI)&lt;br/&gt;⏱ T+10〜15"]
     INCISION["執刀開始 ⏱ T+15〜20"]
     DELIVERY["👶 児娩出&lt;br/&gt;⏱ 上限T+30 / 理想T+20前後"]
-    NEO["新生児蘇生(NCPR)&lt;br/&gt;小児科チームへ引き渡し"]
+    NEO["新生児蘇生(NCPR)&lt;br/&gt;新生児科医へ引き渡し"]
     MOTHER["母体:胎盤娩出・止血・閉腹&lt;br/&gt;必要時は輸血"]
 
     START --> JUDGE
@@ -469,7 +475,116 @@ gantt
   </section>
 
   <section>
-    <h2><span class="num">05</span>律速段階(ボトルネック)はどこか</h2>
+    <h2><span class="num">05</span>緊急コール連絡系統 — 誰が・どこへ・何を</h2>
+    <p class="sub">原則は<b>「宣言者 → 連絡係(1名)→ 1アクションで全部署を同時起動」</b>。個別に電話を回すと連絡だけで5〜10分を消費するため、<b>院内一斉放送/グループコールを主</b>、個別PHSを補助とする。〔 〕は各施設の実番号を記入。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>#</th><th>連絡先</th><th>日勤帯の宛先</th><th>時間外の宛先</th><th>伝える内容</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>院内一斉放送</b></td><td>交換/放送〔緊急コード:___〕</td><td>当直交換/自動音声</td><td>「グレードA帝王切開、産科、○番OR、直ちに参集」</td></tr>
+          <tr><td>2</td><td><b>手術室</b></td><td>リーダーNs〔内線:___〕</td><td>当直Ns〔PHS〕+オンコール〔携帯〕</td><td>部屋確保・簡易セット展開</td></tr>
+          <tr><td>3</td><td><b>麻酔科</b></td><td>産科担当〔PHS:___〕</td><td>当直→不在時オンコール〔携帯〕</td><td>全身麻酔(RSI)準備・直ちにORへ</td></tr>
+          <tr><td>4</td><td><b>新生児科/NICU</b></td><td>当番医〔PHS〕+リーダーNs〔内線〕</td><td>当直新生児科医〔PHS〕+NICU当直</td><td>蘇生チーム参集・ウォーマー予熱</td></tr>
+          <tr><td>5</td><td><b>産科(2人目術者)</b></td><td>病棟内産科医〔PHS〕</td><td>オンコール産科医〔携帯〕</td><td>第2術者として直ちに参集</td></tr>
+          <tr><td>6</td><td><b>検査・輸血部</b></td><td>緊急検査/輸血部〔内線〕</td><td>当直検査技師〔PHS〕</td><td>血算・凝固・交差、O型RhD(−)赤血球</td></tr>
+          <tr><td>7</td><td><b>搬送・動線</b></td><td>看護補助〔内線〕</td><td>当直看護補助〔PHS〕</td><td>EV緊急優先・経路確保</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart LR
+    A["異常認知者&lt;br/&gt;(助産師/産科医)&lt;br/&gt;『グレードA、○番OR』&lt;br/&gt;宣言・時刻記録"] --&gt; B["連絡係&lt;br/&gt;(リーダー助産師)1名&lt;br/&gt;1アクションで同時起動"]
+    B --&gt; R["📢 院内一斉放送&lt;br/&gt;『グレードA帝王切開&lt;br/&gt;産科 ○番OR 直ちに参集』"]
+    B --&gt; OR2["🏥 手術室&lt;br/&gt;日勤:リーダーNs〔内線〕&lt;br/&gt;夜間:当直Ns〔PHS〕+オンコール"]
+    B --&gt; AN["💉 麻酔科&lt;br/&gt;日勤:産科担当〔PHS〕&lt;br/&gt;夜間:当直→オンコール〔携帯〕"]
+    B --&gt; PED["👶 新生児科/NICU&lt;br/&gt;当番医〔PHS〕+リーダーNs"]
+    B --&gt; OB2["🩺 産科2人目術者&lt;br/&gt;〔PHS/携帯〕"]
+    B --&gt; LAB["🧪 検査・輸血部&lt;br/&gt;〔内線/当直PHS〕"]
+    B --&gt; MOV["🛗 搬送・EV優先&lt;br/&gt;〔内線〕"]
+    classDef hub fill:#dff1f2,stroke:#0e7c86,stroke-width:2px,color:#0a4a50
+    class A,B hub
+      </pre>
+    </div>
+    <p class="cap">山梨大学病院麻酔科では、緊急時に院内一斉放送の特定コードで麻酔科スタッフを手術室へ招集する方式を採用(個別PHSと併用)。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>役割分担 — 誰が何をするか</h2>
+    <p class="sub">各人の動きを<b>あらかじめ固定</b>すると、宣言後に「誰が何を」を考える時間が消える。東京ベイ・浦安市川医療センターの公開シミュレーションの役割分担を一般化。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>担当</th><th>宣言〜搬送(T+0〜10)</th><th>手術室(T+10〜娩出)</th></tr></thead>
+        <tbody>
+          <tr><td><b>産科医A</b>(宣言者/第1術者)</td><td>宣言・母児評価・時刻宣言</td><td>執刀・児娩出</td></tr>
+          <tr><td><b>産科医B</b>(第2術者)</td><td>参集</td><td>娩出補助・止血</td></tr>
+          <tr><td><b>助産師①</b>(連絡・記録)</td><td>一斉放送/コール・時刻記録・家族対応</td><td>記録継続・家族連絡</td></tr>
+          <tr><td><b>助産師②</b>(搬送・新生児)</td><td>ストレッチャー搬入・患者搬送</td><td>ウォーマー準備・児受け取り</td></tr>
+          <tr><td><b>手術室Ns①</b>(器械)</td><td>器械準備(簡易セット展開)</td><td>器械出し</td></tr>
+          <tr><td><b>手術室Ns②</b>(外回り)</td><td>手術室準備・患者受け入れ</td><td>外回り・術中記録</td></tr>
+          <tr><td><b>麻酔科医</b></td><td>(参集)・気道評価</td><td>全身麻酔RSI・気道確保・循環管理</td></tr>
+          <tr><td><b>麻酔補助</b>(Ns)</td><td>麻酔器・薬剤準備</td><td>輪状軟骨圧迫・介助</td></tr>
+          <tr><td><b>新生児科医</b></td><td>手術室に先着・在室</td><td>新生児蘇生(NCPR)</td></tr>
+          <tr><td><b>NICU看護師</b></td><td>ウォーマー予熱・蘇生物品</td><td>蘇生補助</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">緊急帝王切開では新生児科医は開始時から手術室に在室する運用が一般的。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>物品準備チェックリスト — もれなく</h2>
+    <p class="sub">「探す時間」をゼロにするため、下記はあらかじめ<b>セット化</b>して定位置に常備し、宣言と同時に展開する。</p>
+
+    <p class="grp"><span class="gi">A</span>母体・手術(産科)</p>
+    <ul class="chk">
+      <li>グレードA専用 <b>簡易手術セット</b>(滅菌ガウン・グローブ・ドレープ・基本器械一式を1パック化)</li>
+      <li>メス、臍帯クランプ・臍帯剪刀、吸引器・吸引管(太径)</li>
+      <li>電気メス本体+対極板</li>
+      <li>皮膚消毒(クロルヘキシジンアルコール または ポビドンヨード)</li>
+      <li>膀胱留置カテーテル(挿入は術野で最小限、または省略)</li>
+      <li>腹帯・開創器・X線入りガーゼ・縫合糸・皮膚ステープラー</li>
+      <li>病理/標本容器、娩出時刻確認用の時計</li>
+    </ul>
+
+    <p class="grp"><span class="gi">B</span>麻酔(全身麻酔・迅速導入 RSI)</p>
+    <ul class="chk">
+      <li>麻酔器・人工呼吸器(始業点検済)、酸素、用手換気バッグ</li>
+      <li>モニター:SpO₂・NIBP・心電図・EtCO₂・体温</li>
+      <li>気道:ビデオ喉頭鏡+直接喉頭鏡、気管チューブ(6.5–7.0)+スタイレット、ブジー、太径吸引、<b>輪状軟骨圧迫</b>、挿管困難カート(声門上器具・ブロンコファイバー)</li>
+      <li>静脈路:18G×2、細胞外液(加温)、急速輸液・加圧バッグ</li>
+      <li>導入・筋弛緩:プロポフォール/チオペンタール(循環不安定ならケタミン)、<b>ロクロニウム(RSI 1.0–1.2mg/kg)</b>、<b>スガマデクス</b>(緊急リバース)、フェンタニル(娩出後)</li>
+      <li>誤嚥予防・前投薬:<b>メトクロプラミド(プリンペラン)10mg IV</b>、制酸薬(H₂拮抗薬/クエン酸Na)</li>
+      <li>循環作動薬:<b>エフェドリン・フェニレフリン・アトロピン</b>、アドレナリン</li>
+      <li>子宮収縮薬:オキシトシン(娩出後)、必要時メチルエルゴメトリン、難治性弛緩出血にプロスタグランジン</li>
+    </ul>
+
+    <p class="grp"><span class="gi">C</span>新生児蘇生(NCPR)</p>
+    <ul class="chk">
+      <li><b>インファントウォーマー(予熱)</b>、乾いたタオル・ラップ・帽子</li>
+      <li>Tピース蘇生装置 または 新生児用バッグ+マスク、酸素・空気・<b>ブレンダー</b></li>
+      <li>吸引(8–10Fr)、新生児用喉頭鏡(0/1)、気管チューブ(2.5–3.5)</li>
+      <li>パルスオキシメーター+新生児プローブ、聴診器、心電図</li>
+      <li>臍静脈カテーテル・臍処置セット、アドレナリン(新生児希釈)・生理食塩水</li>
+      <li>児識別票・記録用紙・時計</li>
+    </ul>
+
+    <p class="grp"><span class="gi">D</span>輸血・大量出血対応</p>
+    <ul class="chk">
+      <li>交差適合試験用検体(採取済)、<b>緊急時 O型RhD陰性赤血球</b>(未クロスで即出庫できる体制)</li>
+      <li>急速輸液装置・血液加温装置・加圧バッグ</li>
+      <li>大量出血プロトコル発動手順(FFP・血小板・フィブリノゲンの手配、返血)</li>
+    </ul>
+
+    <p class="grp"><span class="gi">E</span>記録・確認</p>
+    <ul class="chk">
+      <li>グレードA記録用紙(<b>宣言/入室/執刀/娩出</b>の各時刻)</li>
+      <li>患者・血液型確認、事前署名済み同意書、アレルギー確認</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span>律速段階(ボトルネック)はどこか</h2>
     <p class="sub">固定時間の手術手技ではなく、<b>「宣言→手術室入室・麻酔開始」の人的・物流フェーズ</b>が律速。時間帯で順位が変わる。</p>
     <div class="bn">
       <div class="item">
@@ -496,7 +611,7 @@ gantt
   </section>
 
   <section>
-    <h2><span class="num">06</span>DDI短縮に有効とされる施策</h2>
+    <h2><span class="num">09</span>DDI短縮に有効とされる施策</h2>
     <p class="sub">施設報告・シミュレーション研究より。</p>
     <ol class="measures">
       <li><b>グレードA宣言のコード化</b>(院内一斉放送・専用コール)── 連絡を2分以内に。</li>
@@ -510,7 +625,7 @@ gantt
   </section>
 
   <section>
-    <h2><span class="num">07</span>主な参考資料</h2>
+    <h2><span class="num">10</span>主な参考資料</h2>
     <div class="sources">
       <a href="https://hospital.city.sendai.jp/wp-content/uploads/2024/01/f29b34faab868d64286f28530382a97f.pdf">仙台市立病院医誌 43: 17-23, 2023 — 超緊急帝王切開のDDI後ろ向きコホート(平均17.4分)</a>
       <a href="https://hama-med.repo.nii.ac.jp/record/3554/files/jsog_9_1_22.pdf">静岡産科婦人科学会誌 — 当院における超緊急帝王切開術の現状と課題</a>
@@ -518,6 +633,11 @@ gantt
       <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409103278">臨床婦人科産科 67巻2号 — 超緊急(グレードA)帝王切開術</a>
       <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409211189">臨床婦人科産科 78巻4号 — 迅速な超緊急帝王切開を実現するためには何が必要か</a>
       <a href="https://www.jstage.jst.go.jp/article/jjsca/41/1/41_78/_article/-char/ja/">日本臨床麻酔学会誌 41巻1号 — 超緊急帝王切開のシミュレーショントレーニング</a>
+      <a href="https://www.jstage.jst.go.jp/article/jjsca/42/1/42_57/_article/-char/ja/">日本臨床麻酔学会誌 42巻1号 — グレードA帝王切開術の総論(適応・体制・工夫)</a>
+      <a href="https://www.jstage.jst.go.jp/article/jjsca/41/1/41_66/_pdf">日本臨床麻酔学会誌 41巻1号 — 麻酔科医が知っておくべき最低限の知識(RSI薬剤・準備)</a>
+      <a href="https://tokyobay-mc.jp/nursing_blog/web03_20/">東京ベイ・浦安市川医療センター — グレードA帝王切開シミュレーション(役割分担)</a>
+      <a href="https://gunma-obgyn.jp/information/blog/949/">群馬大学 産科婦人科 — グレードA帝王切開 院内シミュレーション</a>
+      <a href="https://y-anesth.jp/wp-content/uploads/masuikamanyuaru-ver.3.02.pdf">山梨大学医学部附属病院 麻酔科診療マニュアル(緊急一斉放送コールの運用)</a>
       <a href="https://www.kansaih.johas.go.jp/sanka_news/%E3%82%B0%E3%83%AC%E3%83%BC%E3%83%89a%EF%BC%88%E8%B6%85%E7%B7%8A%E6%80%A5%E5%B8%9D%E7%8E%8B%E5%88%87%E9%96%8B%E8%A1%93%EF%BC%89%E8%A8%93%E7%B7%B4%E5%AE%9F%E6%96%BD%E5%A0%B1%E5%91%8A">関西ろうさい病院 — グレードA(超緊急帝王切開術)訓練実施報告</a>
     </div>
     <div class="note">
