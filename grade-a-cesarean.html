@@ -1,0 +1,470 @@
+<title>帝王切開グレードA — 決定から分娩までのタイムライン</title>
+<style>
+  :root {
+    --ground: #eef1f4;
+    --panel: #ffffff;
+    --panel-2: #f7f9fb;
+    --ink: #16222e;
+    --ink-soft: #46586a;
+    --ink-faint: #768898;
+    --line: #d7dee6;
+    --line-soft: #e6ebf0;
+    --crit: #d62839;        /* urgency / bottleneck */
+    --crit-bg: #fbe9ea;
+    --crit-line: #f0b9bd;
+    --mile: #0e7c86;        /* milestone / structure trace */
+    --mile-bg: #dff1f2;
+    --mile-line: #a9dadd;
+    --amber: #b7791f;
+    --amber-bg: #f6ecd6;
+    --shadow: 0 1px 2px rgba(20,32,44,.06), 0 6px 20px rgba(20,32,44,.05);
+    --mono: "SF Mono","JetBrains Mono","Cascadia Code",ui-monospace,Menlo,Consolas,monospace;
+    --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans JP",sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0c1219;
+      --panel: #141d27;
+      --panel-2: #101822;
+      --ink: #e7edf3;
+      --ink-soft: #a7b6c6;
+      --ink-faint: #6f8296;
+      --line: #24313d;
+      --line-soft: #1c2833;
+      --crit: #ff6b78;
+      --crit-bg: #2a1417;
+      --crit-line: #59262c;
+      --mile: #4bc3cd;
+      --mile-bg: #0f2427;
+      --mile-line: #1d4247;
+      --amber: #e0b154;
+      --amber-bg: #2a2314;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground:#eef1f4; --panel:#fff; --panel-2:#f7f9fb; --ink:#16222e; --ink-soft:#46586a; --ink-faint:#768898;
+    --line:#d7dee6; --line-soft:#e6ebf0; --crit:#d62839; --crit-bg:#fbe9ea; --crit-line:#f0b9bd;
+    --mile:#0e7c86; --mile-bg:#dff1f2; --mile-line:#a9dadd; --amber:#b7791f; --amber-bg:#f6ecd6;
+    --shadow:0 1px 2px rgba(20,32,44,.06),0 6px 20px rgba(20,32,44,.05);
+  }
+  :root[data-theme="dark"] {
+    --ground:#0c1219; --panel:#141d27; --panel-2:#101822; --ink:#e7edf3; --ink-soft:#a7b6c6; --ink-faint:#6f8296;
+    --line:#24313d; --line-soft:#1c2833; --crit:#ff6b78; --crit-bg:#2a1417; --crit-line:#59262c;
+    --mile:#4bc3cd; --mile-bg:#0f2427; --mile-line:#1d4247; --amber:#e0b154; --amber-bg:#2a2314;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--sans); line-height: 1.7;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: clamp(20px,4vw,56px) clamp(16px,4vw,40px) 80px; }
+
+  /* Header */
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--crit); font-weight: 600; margin: 0 0 14px;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .eyebrow::before {
+    content:""; width: 8px; height: 8px; border-radius: 50%; background: var(--crit);
+    box-shadow: 0 0 0 4px var(--crit-bg);
+  }
+  h1 {
+    font-size: clamp(28px,5vw,46px); line-height: 1.12; margin: 0 0 18px;
+    letter-spacing: -.02em; font-weight: 800; text-wrap: balance;
+  }
+  .lede { font-size: clamp(16px,2.2vw,19px); color: var(--ink-soft); max-width: 62ch; margin: 0; }
+
+  .clock {
+    display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 6px;
+  }
+  .clock .stat {
+    flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .clock .stat .k { font-family: var(--mono); font-size: clamp(24px,4vw,34px); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .clock .stat.crit .k { color: var(--crit); }
+  .clock .stat.mile .k { color: var(--mile); }
+  .clock .stat .lbl { font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* Sections */
+  section { margin-top: 52px; }
+  h2 {
+    font-size: clamp(19px,3vw,24px); margin: 0 0 6px; letter-spacing: -.01em; font-weight: 750;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .num {
+    font-family: var(--mono); font-size: 13px; color: var(--mile); font-weight: 700;
+    border: 1px solid var(--mile-line); background: var(--mile-bg);
+    border-radius: 7px; padding: 1px 8px; letter-spacing: .04em; align-self: center;
+  }
+  .sub { color: var(--ink-faint); font-size: 14px; margin: 0 0 20px; }
+
+  /* Grade table */
+  .tbl { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: 14.5px; min-width: 520px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th { background: var(--panel-2); font-size: 12.5px; letter-spacing: .03em; color: var(--ink-soft); text-transform: uppercase; font-weight: 650; }
+  tbody tr:last-child td { border-bottom: none; }
+  .gA { color: var(--crit); font-weight: 700; }
+  td .tag { font-family: var(--mono); font-size: 12px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    font-size: 13px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 13px; color: var(--ink-soft); box-shadow: var(--shadow);
+  }
+  .chip b { color: var(--crit); font-weight: 700; }
+
+  /* Timeline rail */
+  .rail { position: relative; margin-top: 8px; padding-left: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 22px; font-size: 12.5px; color: var(--ink-soft); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+  .dot.c { background: var(--crit); } .dot.m { background: var(--mile); } .dot.n { background: var(--ink-faint); }
+
+  .step { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 20px; padding: 0 0 4px; }
+  .step .time {
+    font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--ink-soft);
+    text-align: right; padding-top: 14px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .step .body { position: relative; padding: 0 0 22px 26px; border-left: 2px solid var(--line); }
+  .step:last-child .body { border-left-color: transparent; }
+  .step .body::before {
+    content:""; position: absolute; left: -8px; top: 15px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ink-faint); box-shadow: 0 0 0 4px var(--ground);
+  }
+  .step.crit .body::before { background: var(--crit); }
+  .step.mile .body::before { background: var(--mile); width: 16px; height: 16px; left: -9px; box-shadow: 0 0 0 4px var(--ground), 0 0 0 6px var(--mile-line); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    padding: 13px 16px; box-shadow: var(--shadow);
+  }
+  .step.crit .card { border-color: var(--crit-line); }
+  .step.mile .card { border-color: var(--mile-line); background: linear-gradient(0deg,var(--panel),var(--panel)); }
+  .card .t { font-weight: 700; font-size: 15.5px; margin: 0 0 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card .t .badge {
+    font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .02em;
+    padding: 2px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .badge.goal { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-soft); }
+  .badge.critb { background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-line); }
+  .badge.mileb { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
+  .card .n { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  /* Mermaid panels */
+  .diagram {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; overflow-x: auto; box-shadow: var(--shadow);
+  }
+  .diagram pre.mermaid { margin: 0; background: transparent; text-align: center; min-width: 560px; }
+  .cap { font-size: 12.5px; color: var(--ink-faint); margin: 10px 2px 0; }
+
+  /* Bottleneck cards */
+  .bn { display: grid; gap: 14px; margin-top: 6px; }
+  .bn .item {
+    background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--crit);
+    border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .bn .item.two { border-left-color: #e8804d; }
+  .bn .item.three { border-left-color: var(--amber); }
+  .bn .rank { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+  .bn .medal { font-size: 20px; }
+  .bn .rank h3 { margin: 0; font-size: 16px; font-weight: 750; }
+  .bn p { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+  .bn .fix { margin-top: 9px; font-size: 13.5px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .bn .fix b { color: var(--mile); }
+
+  .summary {
+    margin-top: 22px; background: var(--crit-bg); border: 1px solid var(--crit-line);
+    border-radius: 14px; padding: 18px 20px; color: var(--ink);
+  }
+  .summary .h { font-weight: 800; color: var(--crit); margin: 0 0 6px; letter-spacing: -.01em; }
+  .summary p { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  ol.measures { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: m; display: grid; gap: 10px; }
+  ol.measures li {
+    counter-increment: m; position: relative; padding: 12px 16px 12px 52px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 14px; box-shadow: var(--shadow);
+  }
+  ol.measures li::before {
+    content: counter(m,decimal-leading-zero); position: absolute; left: 14px; top: 12px;
+    font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--mile);
+    background: var(--mile-bg); border: 1px solid var(--mile-line); border-radius: 7px; padding: 2px 6px;
+  }
+  ol.measures li b { color: var(--ink); }
+
+  .sources { margin-top: 14px; display: grid; gap: 7px; }
+  .sources a { color: var(--mile); font-size: 13.5px; text-decoration: none; border-bottom: 1px solid transparent; }
+  .sources a:hover, .sources a:focus { border-bottom-color: var(--mile); }
+  a:focus-visible { outline: 2px solid var(--mile); outline-offset: 3px; border-radius: 3px; }
+
+  .note {
+    display: flex; gap: 12px; align-items: flex-start; margin: 26px 0 0;
+    background: var(--amber-bg); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+    border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-soft);
+  }
+  .note .ic { color: var(--amber); font-weight: 800; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 12.5px; }
+  @media (max-width: 560px) {
+    .step { grid-template-columns: 62px 1fr; gap: 10px; }
+    .step .time { font-size: 13px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Grade A · 超緊急帝王切開 · Decision-to-Delivery</p>
+    <h1>手術決定から分娩まで、30分以内。<br>その30分の中身と、律速段階。</h1>
+    <p class="lede">母児いずれかの生命に直接の危険が迫るグレードA帝王切開では、「宣言」から児娩出までの<strong>30分ルール</strong>が国際標準。勝負は執刀の速さではなく、宣言から手術室入室・麻酔開始までに<strong>人と場所が揃うか</strong>にある。</p>
+
+    <div class="clock">
+      <div class="stat crit"><div class="k">30<span style="font-size:.5em">分</span></div><div class="lbl">決定→娩出 の上限(30分ルール)</div></div>
+      <div class="stat mile"><div class="k">17–20<span style="font-size:.5em">分</span></div><div class="lbl">体制整備施設のDDI実測平均</div></div>
+      <div class="stat"><div class="k">2–5<span style="font-size:.5em">分</span></div><div class="lbl">執刀開始→児娩出(ほぼ固定)</div></div>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span>グレードAとは</h2>
+    <p class="sub">他の要件を考慮せず可及的速やかに児を娩出する帝王切開。英国 RCOG/NICE の Category 1 に相当する。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>グレード</th><th>定義</th><th>娩出までの目標</th></tr></thead>
+        <tbody>
+          <tr><td class="gA">A(超緊急)</td><td>母児いずれかの生命に直接の危険</td><td><b class="gA">決定から30分以内</b>(先進施設は20分前後)</td></tr>
+          <tr><td>B(緊急)</td><td>危険はあるが数十分の猶予あり</td><td>概ね60分以内(施設により設定)</td></tr>
+          <tr><td>C(準緊急)</td><td>急ぐが計画的に対応可能</td><td>数時間以内・当日中など</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chips">
+      <span class="chip">常位胎盤早期剥離</span>
+      <span class="chip">臍帯脱出</span>
+      <span class="chip">子宮破裂</span>
+      <span class="chip">回復しない遷延徐脈(重度胎児機能不全)</span>
+      <span class="chip">前置胎盤・前置血管からの大量出血</span>
+      <span class="chip">母体心停止 <b>※別枠「4分ルール」</b></span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>理想的なタイムライン(30分ルール準拠)</h2>
+    <p class="sub">各マイルストーンの目標時刻と区間目標。<span style="color:var(--crit);font-weight:700">赤</span>=律速になりやすい工程 / <span style="color:var(--mile);font-weight:700">青緑</span>=記録すべき節目。</p>
+    <div class="legend">
+      <span><i class="dot m"></i>マイルストーン(時刻を記録)</span>
+      <span><i class="dot c"></i>律速工程(ボトルネック)</span>
+      <span><i class="dot n"></i>通常工程</span>
+    </div>
+    <div class="rail">
+      <div class="step mile">
+        <div class="time">T+0</div>
+        <div class="body"><div class="card">
+          <p class="t">🔴 グレードA宣言 <span class="badge mileb">DDI起点</span></p>
+          <p class="n">院内一斉放送・緊急コール。1本のコールで全部署を同時招集。宣言時刻を必ず記録。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <div class="time">T+2</div>
+        <div class="body"><div class="card">
+          <p class="t">全部署への連絡完了 <span class="badge goal">区間 2分</span></p>
+          <p class="n">手術室・麻酔科・小児科/NICU・検査/輸血部・応援スタッフをワンコールで同時起動。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <div class="time">T+5</div>
+        <div class="body"><div class="card">
+          <p class="t">病棟・分娩室を出発 <span class="badge goal">区間 3分</span></p>
+          <p class="n">省ける準備は省く。剃毛・膀胱カテーテルは省略、または手術室で。文書同意は事後補完。</p>
+        </div></div>
+      </div>
+      <div class="step crit">
+        <div class="time">T+10</div>
+        <div class="body"><div class="card">
+          <p class="t">手術室入室 <span class="badge critb">区間 5分 · 律速</span></p>
+          <p class="n">申し送りは移動中に完了。距離・エレベーター待ちが物理的ロスになりやすい。</p>
+        </div></div>
+      </div>
+      <div class="step crit">
+        <div class="time">T+13–15</div>
+        <div class="body"><div class="card">
+          <p class="t">麻酔導入完了 <span class="badge critb">区間 3–5分 · 律速</span></p>
+          <p class="n">原則 全身麻酔・迅速導入(RSI)。区域麻酔の再穿刺は大きな時間ロス要因。</p>
+        </div></div>
+      </div>
+      <div class="step">
+        <div class="time">T+15–20</div>
+        <div class="body"><div class="card">
+          <p class="t">執刀開始 <span class="badge goal">区間 2分</span></p>
+          <p class="n">消毒・ドレーピングは最小限。</p>
+        </div></div>
+      </div>
+      <div class="step mile">
+        <div class="time">T+20〜<br>(上限30)</div>
+        <div class="body"><div class="card">
+          <p class="t">👶 児娩出 <span class="badge mileb">執刀から2–5分</span></p>
+          <p class="n">娩出後は新生児蘇生(NCPR)チームへ即引き渡し。理想はT+20前後、上限がT+30。</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>フローチャート(連絡を含む全体の動き)</h2>
+    <p class="sub">宣言を起点に、各方面への同時連絡・患者側の並行準備・搬送・麻酔・執刀を1枚に。赤ノードが律速工程。</p>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TD
+    START["異常の察知&lt;br/&gt;遷延徐脈・常位胎盤早期剥離・臍帯脱出・子宮破裂 など"]
+    JUDGE{"産科医の判断&lt;br/&gt;生命に直接の危険があるか"}
+    OTHER["グレードB/C として対応&lt;br/&gt;または厳重な経過観察"]
+    DECLARE["🔴 グレードA宣言&lt;br/&gt;院内一斉放送・緊急コール&lt;br/&gt;1本のコールで全部署を同時招集&lt;br/&gt;⏱ T+0(宣言時刻を記録)"]
+
+    subgraph NOTIFY["各方面への同時連絡 ⏱ T+0〜2分"]
+        N1["手術室&lt;br/&gt;部屋の確保・専用セット展開"]
+        N2["麻酔科医&lt;br/&gt;参集・全身麻酔(RSI)準備"]
+        N3["小児科・NICU&lt;br/&gt;新生児蘇生チーム参集"]
+        N4["検査部・輸血部&lt;br/&gt;交差適合試験・O型RhD陰性血"]
+        N5["応援スタッフ&lt;br/&gt;産科医2人目・助産師・看護師"]
+    end
+
+    subgraph PATIENT["患者サイドの並行準備 ⏱ T+0〜5分"]
+        P1["静脈路確保(18G以上)・採血"]
+        P2["口頭での説明・同意&lt;br/&gt;同意書は事後補完"]
+        P3["子宮左方移動・酸素&lt;br/&gt;剃毛・膀胱カテは省略/術室で"]
+    end
+
+    DEPART["病棟・分娩室 出発&lt;br/&gt;⏱ T+5"]
+    ENTER["手術室入室 ⏱ T+10&lt;br/&gt;申し送りは移動中に完了"]
+    ANES["麻酔導入(原則RSI)&lt;br/&gt;⏱ T+10〜15"]
+    INCISION["執刀開始 ⏱ T+15〜20"]
+    DELIVERY["👶 児娩出&lt;br/&gt;⏱ 上限T+30 / 理想T+20前後"]
+    NEO["新生児蘇生(NCPR)&lt;br/&gt;小児科チームへ引き渡し"]
+    MOTHER["母体:胎盤娩出・止血・閉腹&lt;br/&gt;必要時は輸血"]
+
+    START --> JUDGE
+    JUDGE -->|"危険あり"| DECLARE
+    JUDGE -->|"猶予あり"| OTHER
+    DECLARE --> NOTIFY
+    DECLARE --> PATIENT
+    P1 --> DEPART
+    P2 -.->|"搬送を止めない"| DEPART
+    P3 --> DEPART
+    DEPART --> ENTER
+    N1 --> ENTER
+    N5 --> ENTER
+    N2 --> ANES
+    ENTER --> ANES
+    ANES --> INCISION
+    INCISION --> DELIVERY
+    DELIVERY --> NEO
+    DELIVERY --> MOTHER
+    N3 --> NEO
+    N4 -.->|"必要時"| MOTHER
+
+    classDef bottleneck fill:#fbe9ea,stroke:#d62839,stroke-width:2px,color:#7a1620
+    classDef milestone fill:#dff1f2,stroke:#0e7c86,stroke-width:2px,color:#0a4a50
+    class N2,DEPART,ENTER,ANES bottleneck
+    class DECLARE,DELIVERY milestone
+      </pre>
+    </div>
+    <p class="cap">点線=並行して進む(前工程の完了を待たない)動き。実線=順序依存の動き。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>並行タイムライン(クリティカルパス)</h2>
+    <p class="sub">同時に走る各部署の動きをガントで。<span style="color:var(--crit);font-weight:700">crit(赤)</span>がDDIを律速するクリティカルパス。</p>
+    <div class="diagram">
+      <pre class="mermaid">
+gantt
+    title グレードA帝王切開 並行タイムライン(30分ルール標準モデル)
+    dateFormat HH:mm
+    axisFormat %M分
+    section 指令
+    グレードA宣言 T+0            :milestone, 00:00, 0m
+    section 産科・病棟
+    患者準備(静脈路・体位・酸素) :active, 00:00, 5m
+    口頭同意・家族説明(並行)     :00:00, 5m
+    手術室へ搬送                  :crit, 00:05, 5m
+    section 手術室
+    部屋確保・器械展開            :00:00, 10m
+    section 麻酔科
+    参集・麻酔準備                :crit, 00:00, 10m
+    麻酔導入(RSI)               :crit, 00:10, 5m
+    section 小児科・NICU
+    蘇生チーム参集・蘇生台準備    :00:00, 15m
+    section 執刀
+    執刀〜児娩出                  :crit, 00:15, 5m
+    30分ルールまでの予備            :00:20, 10m
+    section 検査・輸血
+    採血・交差適合試験            :00:05, 25m
+      </pre>
+    </div>
+    <p class="cap">執刀〜娩出と麻酔導入手技は技術的にほぼ固定。短縮余地は「参集」と「搬送」に集中している。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>律速段階(ボトルネック)はどこか</h2>
+    <p class="sub">固定時間の手術手技ではなく、<b>「宣言→手術室入室・麻酔開始」の人的・物流フェーズ</b>が律速。時間帯で順位が変わる。</p>
+    <div class="bn">
+      <div class="item">
+        <div class="rank"><span class="medal">🥇</span><h3>夜間・休日の「人の参集」— 特に麻酔科医・手術室スタッフ</h3></div>
+        <p>オンコール(自宅待機)体制では到着だけで15〜30分かかり得る。<b style="color:var(--crit)">この1項目だけで30分ルールが破綻する</b>。多くの施設報告・シミュレーション研究で最重要課題。</p>
+        <p class="fix"><b>対策 ▸</b> 麻酔科・手術室ナースの院内当直化/当直産科医が2人目を待たず開始できる役割分担/参集を待たない段階的準備(搬送と麻酔準備を完全並行)。</p>
+      </div>
+      <div class="item two">
+        <div class="rank"><span class="medal">🥈</span><h3>患者搬送・手術室入室まで(全時間帯共通)</h3></div>
+        <p>病棟↔手術室の距離、エレベーター待ち、直列化した術前準備(剃毛・膀胱カテ・文書同意を全部済ませてから出発する運用)が典型的なロス。</p>
+        <p class="fix"><b>対策 ▸</b> 省略可能な準備を明文化/エレベーターの緊急優先/ハイブリッド分娩室・LDR直結手術室の整備。</p>
+      </div>
+      <div class="item three">
+        <div class="rank"><span class="medal">🥉</span><h3>麻酔方法の選択ミスによるロス</h3></div>
+        <p>区域麻酔(脊椎麻酔)を選び穿刺困難・効果不十分となった場合のやり直しは5〜10分単位のロス。</p>
+        <p class="fix"><b>対策 ▸</b> グレードAは<b>原則 全身麻酔・迅速導入(RSI)</b>(有効な硬膜外カテーテルの追加投与は例外)。</p>
+      </div>
+    </div>
+    <div class="summary">
+      <p class="h">結論</p>
+      <p><b>律速段階 = 「宣言 → 手術室入室・麻酔開始」の人的・物流フェーズ。</b> 中でも夜間・休日の麻酔科医と手術室スタッフの参集が最大のボトルネックであり、次いで患者搬送。</p>
+      <p>これらは「一斉放送による同時招集」「省略可能な準備の明文化」「定期的なシミュレーション訓練」でのみ短縮できる ── 手術手技の速さでは取り返せない。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>DDI短縮に有効とされる施策</h2>
+    <p class="sub">施設報告・シミュレーション研究より。</p>
+    <ol class="measures">
+      <li><b>グレードA宣言のコード化</b>(院内一斉放送・専用コール)── 連絡を2分以内に。</li>
+      <li><b>グレードA専用の手術セット・薬剤パッケージ</b>の常備 ── 器械展開の待ち時間をゼロに。</li>
+      <li><b>省略手順の明文化</b> ── 剃毛・膀胱カテーテル・文書同意を娩出の前提としない。</li>
+      <li><b>原則 全身麻酔(RSI)のプロトコル化。</b></li>
+      <li><b>定期的な多職種シミュレーション訓練とデブリーフィング</b> ── 実測DDIを継続モニタリング。</li>
+      <li><b>ハイブリッド分娩室・LDR直結手術室</b>などハード面の整備。</li>
+      <li><b>時刻の記録係を指定</b>(宣言・入室・執刀・娩出)── 事後検証を可能に。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span>主な参考資料</h2>
+    <div class="sources">
+      <a href="https://hospital.city.sendai.jp/wp-content/uploads/2024/01/f29b34faab868d64286f28530382a97f.pdf">仙台市立病院医誌 43: 17-23, 2023 — 超緊急帝王切開のDDI後ろ向きコホート(平均17.4分)</a>
+      <a href="https://hama-med.repo.nii.ac.jp/record/3554/files/jsog_9_1_22.pdf">静岡産科婦人科学会誌 — 当院における超緊急帝王切開術の現状と課題</a>
+      <a href="https://tyuushi-obgyn.jp/kikanshi/vol70_no1/pdf/24.pdf">現代産婦人科 Vol.70 No.1, 2021 — Grade A対応マニュアルの導入とその後の検討</a>
+      <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409103278">臨床婦人科産科 67巻2号 — 超緊急(グレードA)帝王切開術</a>
+      <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409211189">臨床婦人科産科 78巻4号 — 迅速な超緊急帝王切開を実現するためには何が必要か</a>
+      <a href="https://www.jstage.jst.go.jp/article/jjsca/41/1/41_78/_article/-char/ja/">日本臨床麻酔学会誌 41巻1号 — 超緊急帝王切開のシミュレーショントレーニング</a>
+      <a href="https://www.kansaih.johas.go.jp/sanka_news/%E3%82%B0%E3%83%AC%E3%83%BC%E3%83%89a%EF%BC%88%E8%B6%85%E7%B7%8A%E6%80%A5%E5%B8%9D%E7%8E%8B%E5%88%87%E9%96%8B%E8%A1%93%EF%BC%89%E8%A8%93%E7%B7%B4%E5%AE%9F%E6%96%BD%E5%A0%B1%E5%91%8A">関西ろうさい病院 — グレードA(超緊急帝王切開術)訓練実施報告</a>
+    </div>
+    <div class="note">
+      <span class="ic">⚠︎</span>
+      <span>本資料は院内体制整備・教育・シミュレーション訓練の参考用です。時間設定は「30分ルール」に基づく標準モデルであり、実際の診療は各施設のプロトコル、産婦人科診療ガイドライン、および担当医の判断に従ってください。</span>
+    </div>
+  </section>
+
+  <footer>帝王切開グレードA タイムライン資料 · Decision-to-Delivery Interval モデル</footer>
+</div>
