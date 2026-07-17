@@ -61,7 +61,7 @@
     font-family: var(--sans); line-height: 1.7;
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: clamp(20px,4vw,56px) clamp(16px,4vw,40px) 80px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: clamp(20px,4vw,56px) clamp(16px,4vw,40px) 80px; }
 
   /* Header */
   .eyebrow {
@@ -104,14 +104,25 @@
   }
   .sub { color: var(--ink-faint); font-size: 14px; margin: 0 0 20px; }
 
-  /* Grade table */
+  /* Tables */
   .tbl { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
   table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: 14.5px; min-width: 520px; }
   th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
   thead th { background: var(--panel-2); font-size: 12.5px; letter-spacing: .03em; color: var(--ink-soft); text-transform: uppercase; font-weight: 650; }
   tbody tr:last-child td { border-bottom: none; }
   .gA { color: var(--crit); font-weight: 700; }
-  td .tag { font-family: var(--mono); font-size: 12px; }
+
+  /* Swimlane (person x time) */
+  table.swim { min-width: 820px; font-size: 12.5px; }
+  table.swim th, table.swim td { padding: 9px 10px; vertical-align: top; }
+  table.swim thead th { white-space: nowrap; font-size: 11px; }
+  table.swim thead th.tcol { color: var(--mile); }
+  table.swim .who { font-weight: 700; white-space: nowrap; background: var(--panel-2); border-right: 2px solid var(--line); }
+  table.swim .who small { display: block; font-weight: 600; color: var(--ink-faint); font-size: 10px; letter-spacing: .02em; margin-top: 1px; }
+  table.swim td.mut { color: var(--ink-faint); background: var(--panel-2); font-size: 11.5px; text-align: center; }
+  table.swim td.hot { background: var(--crit-bg); }
+  table.swim td.hot b { color: var(--crit); }
+  table.swim td b { color: var(--ink); }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .chip {
@@ -145,7 +156,7 @@
     padding: 13px 16px; box-shadow: var(--shadow);
   }
   .step.crit .card { border-color: var(--crit-line); }
-  .step.mile .card { border-color: var(--mile-line); background: linear-gradient(0deg,var(--panel),var(--panel)); }
+  .step.mile .card { border-color: var(--mile-line); }
   .card .t { font-weight: 700; font-size: 15.5px; margin: 0 0 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .card .t .badge {
     font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .02em;
@@ -167,7 +178,7 @@
   .scn .tg { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
   .tg.in { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
   .tg.out { background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-line); }
-  .tg.fix { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
+
   .grp { font-weight: 750; font-size: 14.5px; margin: 22px 0 8px; display: flex; align-items: center; gap: 9px; }
   .grp .gi { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
   .chk { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
@@ -238,16 +249,16 @@
 <div class="wrap">
   <header>
     <p class="eyebrow">Grade A · 超緊急帝王切開 · Decision-to-Delivery</p>
-    <h1>手術決定から分娩まで、30分以内。<br>その30分の中身と、律速段階。</h1>
-    <p class="lede">母児いずれかの生命に直接の危険が迫るグレードA帝王切開では、「宣言」から児娩出までの<strong>30分ルール</strong>が国際標準。勝負は執刀の速さではなく、宣言から手術室入室・麻酔開始までに<strong>人と場所が揃うか</strong>にある。</p>
+    <h1>手術決定から分娩まで。<br>誰が・いつ・何をするか。</h1>
+    <p class="lede">母児いずれかの生命に直接の危険が迫るグレードA帝王切開では、「宣言」から児娩出までを最短にする。勝負は執刀の速さではなく、宣言から手術室で執刀できる状態までに<strong>人と部屋と器械が揃うか</strong>にある。</p>
 
     <div class="clock">
-      <div class="stat crit"><div class="k">30<span style="font-size:.5em">分</span></div><div class="lbl">決定→娩出 の上限(30分ルール)</div></div>
-      <div class="stat mile"><div class="k">17–20<span style="font-size:.5em">分</span></div><div class="lbl">体制整備施設のDDI実測平均</div></div>
-      <div class="stat"><div class="k">2–5<span style="font-size:.5em">分</span></div><div class="lbl">執刀開始→児娩出(ほぼ固定)</div></div>
+      <div class="stat crit"><div class="k">30<span style="font-size:.5em">分</span></div><div class="lbl">決定→娩出 の国際目標(30分ルール)</div></div>
+      <div class="stat mile"><div class="k">35–38<span style="font-size:.5em">分</span></div><div class="lbl">貴施設の現実的DDI(全員オンコール・到着20分)</div></div>
+      <div class="stat"><div class="k">5–10<span style="font-size:.5em">分</span></div><div class="lbl">執刀開始→児娩出(ほぼ固定)</div></div>
     </div>
     <div class="profile" style="margin-top:20px">
-      <b>この資料の構成:</b> §01〜§04・§07〜§09 は<b>一般的な基礎・参考</b>。<b>§05・§06・§10 が貴施設版</b>(産科医1・麻酔科医1・外科応援1・助産師1・手術室Ns2・小児科1、<b>全員オンコール・当直なし</b>、手術室2階/産科4階)。実運用の基準は §10。
+      <b>この資料の要:</b> <b>§05「役割 × 時間 タイムライン」</b>が貴施設(全員オンコール・当直なし)の実運用の中心。<b>§04</b>=警備の参集コール手順。§01〜§03・§06〜§08 は一般的な基礎・参考。
     </div>
   </header>
 
@@ -275,8 +286,8 @@
   </section>
 
   <section>
-    <h2><span class="num">02</span>理想的なタイムライン(30分ルール準拠・一般)</h2>
-    <p class="sub">各マイルストーンの目標時刻と区間目標(スタッフ院内の理想像)。<span style="color:var(--crit);font-weight:700">赤</span>=律速になりやすい工程 / <span style="color:var(--mile);font-weight:700">青緑</span>=記録すべき節目。<b>貴施設(全員オンコール)の現実的DDIは約35〜38分 → §10。</b></p>
+    <h2><span class="num">02</span>理想的なタイムライン(30分ルール・一般)</h2>
+    <p class="sub">スタッフが院内に居る施設の理想像(参考)。<span style="color:var(--crit);font-weight:700">赤</span>=律速工程 / <span style="color:var(--mile);font-weight:700">青緑</span>=記録すべき節目。<b>貴施設(全員オンコール)の実タイムラインは §05。</b></p>
     <div class="legend">
       <span><i class="dot m"></i>マイルストーン(時刻を記録)</span>
       <span><i class="dot c"></i>律速工程(ボトルネック)</span>
@@ -287,49 +298,49 @@
         <div class="time">T+0</div>
         <div class="body"><div class="card">
           <p class="t">🔴 グレードA宣言 <span class="badge mileb">DDI起点</span></p>
-          <p class="n">院内一斉放送・緊急コール。1本のコールで全部署を同時招集。宣言時刻を必ず記録。<b>主担当:産科医A(宣言者)</b>。</p>
+          <p class="n">産科医が宣言・時刻を記録し、参集コールを起動。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+2</div>
         <div class="body"><div class="card">
-          <p class="t">全部署への連絡完了 <span class="badge goal">区間 2分</span></p>
-          <p class="n">手術室・麻酔科・新生児科/NICU・検査/輸血部・応援スタッフをワンコールで同時起動(→⑤)。<b>主担当:連絡係(リーダー助産師)</b>。</p>
+          <p class="t">参集コール完了 <span class="badge goal">区間 2分</span></p>
+          <p class="n">手術室・麻酔科・小児科・検査/放射線へ一斉に招集(→§04)。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+5</div>
         <div class="body"><div class="card">
-          <p class="t">病棟・分娩室を出発 <span class="badge goal">区間 3分</span></p>
-          <p class="n">省ける準備は省く。更衣不要・剃毛・膀胱カテは省略。同意書は事前署名分を使用。<b>主担当:助産師②(搬送)</b>。</p>
+          <p class="t">手術室へ搬送 <span class="badge goal">区間 3分</span></p>
+          <p class="n">更衣不要・剃毛/膀胱カテは省略。同意書は事前署名分を使用。</p>
         </div></div>
       </div>
       <div class="step crit">
         <div class="time">T+10</div>
         <div class="body"><div class="card">
-          <p class="t">手術室入室 <span class="badge critb">区間 5分 · 律速</span></p>
-          <p class="n">申し送りは移動中に完了。距離・エレベーター待ちが物理的ロスになりやすい。<b>主担当:手術室看護師②(外回り)</b>。</p>
+          <p class="t">手術室入室・部屋立ち上げ <span class="badge critb">律速</span></p>
+          <p class="n">部屋の準備・器械展開。夜間・オンコールだとここが延びる。</p>
         </div></div>
       </div>
       <div class="step crit">
         <div class="time">T+13–15</div>
         <div class="body"><div class="card">
-          <p class="t">麻酔導入完了 <span class="badge critb">区間 3–5分 · 律速</span></p>
-          <p class="n">原則 全身麻酔・迅速導入(RSI)。区域麻酔の再穿刺は大きな時間ロス要因。<b>主担当:麻酔科医+麻酔補助</b>。</p>
+          <p class="t">麻酔導入完了(全身麻酔・RSI) <span class="badge critb">律速</span></p>
+          <p class="n">区域麻酔の再穿刺は大きな時間ロス要因。</p>
         </div></div>
       </div>
       <div class="step">
         <div class="time">T+15–20</div>
         <div class="body"><div class="card">
           <p class="t">執刀開始 <span class="badge goal">区間 2分</span></p>
-          <p class="n">消毒・ドレーピングは最小限。<b>主担当:産科医A(第1術者)</b>。</p>
+          <p class="n">消毒・ドレーピングは最小限。</p>
         </div></div>
       </div>
       <div class="step mile">
-        <div class="time">T+20〜<br>(上限30)</div>
+        <div class="time">T+20〜</div>
         <div class="body"><div class="card">
-          <p class="t">👶 児娩出 <span class="badge mileb">執刀から2–5分</span></p>
-          <p class="n">娩出後は新生児蘇生(NCPR)へ即引き渡し。理想はT+20前後、上限がT+30。<b>主担当:産科医A/B → 新生児科医</b>。</p>
+          <p class="t">👶 児娩出 <span class="badge mileb">執刀から5–10分</span></p>
+          <p class="n">娩出後は新生児蘇生(NCPR)へ即引き渡し。</p>
         </div></div>
       </div>
     </div>
@@ -337,130 +348,64 @@
 
   <section>
     <h2><span class="num">03</span>フローチャート(一般的な流れ・概念図)</h2>
-    <p class="sub">宣言を起点に、連絡・患者準備・搬送・麻酔・執刀を1枚に(一般例)。赤ノードが律速工程。貴施設の実運用は §05・§06・§10。</p>
+    <p class="sub">宣言を起点に、連絡・患者準備・搬送・麻酔・執刀を1枚に(一般例)。赤ノードが律速工程。貴施設の実運用は §04・§05。</p>
     <div class="diagram">
       <pre class="mermaid">
 flowchart TD
     START["異常の察知&lt;br/&gt;遷延徐脈・常位胎盤早期剥離・臍帯脱出・子宮破裂 など"]
     JUDGE{"産科医の判断&lt;br/&gt;生命に直接の危険があるか"}
     OTHER["グレードB/C として対応&lt;br/&gt;または厳重な経過観察"]
-    DECLARE["🔴 グレードA宣言(産科医A)&lt;br/&gt;『グレードA、○番OR』と声出し&lt;br/&gt;連絡係へ即伝達・時刻記録&lt;br/&gt;⏱ T+0(DDI起点)"]
+    DECLARE["🔴 グレードA宣言(産科医)&lt;br/&gt;時刻を記録&lt;br/&gt;⏱ T+0(DDI起点)"]
 
-    subgraph NOTIFY["連絡係が1アクションで同時起動 ⏱ T+0〜2分(→⑤)"]
-        N1["手術室&lt;br/&gt;部屋の確保・専用セット展開"]
-        N2["麻酔科医&lt;br/&gt;参集・全身麻酔(RSI)準備"]
-        N3["新生児科・NICU&lt;br/&gt;蘇生チーム参集・ウォーマー予熱"]
-        N4["検査部・輸血部&lt;br/&gt;交差適合試験・O型RhD陰性血"]
-        N5["応援スタッフ&lt;br/&gt;産科医2人目・助産師・看護師"]
+    subgraph NOTIFY["参集コール(警備)⏱ T+0〜2分"]
+        N1["手術室ナース&lt;br/&gt;部屋立ち上げ・器械展開"]
+        N2["麻酔科医&lt;br/&gt;全身麻酔(RSI)"]
+        N3["小児科&lt;br/&gt;蘇生準備・ウォーマー"]
+        N4["検査・放射線&lt;br/&gt;輸血/採血・待機"]
     end
 
-    subgraph PATIENT["患者サイドの並行準備 ⏱ T+0〜5分"]
-        P1["静脈路確保(18G以上)・採血"]
-        P2["口頭での説明・同意&lt;br/&gt;同意書は事後補完"]
-        P3["子宮左方移動・酸素&lt;br/&gt;剃毛・膀胱カテは省略/術室で"]
+    subgraph PATIENT["患者準備(在院の産科医・助産師)⏱ T+0〜"]
+        P1["静脈路(18G×2)・採血"]
+        P2["酸素・体位・口頭同意"]
+        P3["4F→2F 搬送"]
     end
 
-    DEPART["病棟・分娩室 出発&lt;br/&gt;助産師②が搬送 ⏱ T+5"]
-    ENTER["手術室入室 ⏱ T+10&lt;br/&gt;申し送りは移動中に完了"]
-    ANES["麻酔導入(原則RSI)&lt;br/&gt;⏱ T+10〜15"]
-    INCISION["執刀開始 ⏱ T+15〜20"]
-    DELIVERY["👶 児娩出&lt;br/&gt;⏱ 上限T+30 / 理想T+20前後"]
-    NEO["新生児蘇生(NCPR)&lt;br/&gt;新生児科医へ引き渡し"]
+    ENTER["手術室入室"]
+    PREP["部屋立ち上げ・器械展開・カウント"]
+    ANES["麻酔導入(全身麻酔・RSI)"]
+    INCISION["執刀開始"]
+    DELIVERY["👶 児娩出"]
+    NEO["新生児蘇生(NCPR)"]
     MOTHER["母体:胎盤娩出・止血・閉腹&lt;br/&gt;必要時は輸血"]
 
-    START --> JUDGE
-    JUDGE -->|"危険あり"| DECLARE
-    JUDGE -->|"猶予あり"| OTHER
-    DECLARE --> NOTIFY
-    DECLARE --> PATIENT
-    P1 --> DEPART
-    P2 -.->|"搬送を止めない"| DEPART
-    P3 --> DEPART
-    DEPART --> ENTER
-    N1 --> ENTER
-    N5 --> ENTER
-    N2 --> ANES
-    ENTER --> ANES
-    ANES --> INCISION
-    INCISION --> DELIVERY
-    DELIVERY --> NEO
-    DELIVERY --> MOTHER
-    N3 --> NEO
-    N4 -.->|"必要時"| MOTHER
+    START --&gt; JUDGE
+    JUDGE --&gt;|"危険あり"| DECLARE
+    JUDGE --&gt;|"猶予あり"| OTHER
+    DECLARE --&gt; NOTIFY
+    DECLARE --&gt; PATIENT
+    P3 --&gt; ENTER
+    N1 --&gt; PREP
+    ENTER --&gt; PREP
+    N2 --&gt; ANES
+    PREP --&gt; ANES
+    ANES --&gt; INCISION
+    INCISION --&gt; DELIVERY
+    DELIVERY --&gt; NEO
+    DELIVERY --&gt; MOTHER
+    N3 --&gt; NEO
+    N4 -.-&gt;|"必要時"| MOTHER
 
     classDef bottleneck fill:#fbe9ea,stroke:#d62839,stroke-width:2px,color:#7a1620
     classDef milestone fill:#dff1f2,stroke:#0e7c86,stroke-width:2px,color:#0a4a50
-    class N2,DEPART,ENTER,ANES bottleneck
+    class N1,PREP,ANES bottleneck
     class DECLARE,DELIVERY milestone
       </pre>
     </div>
-    <p class="cap">点線=並行して進む(前工程の完了を待たない)動き。実線=順序依存の動き。</p>
+    <p class="cap">点線=必要時。赤=律速になりやすい工程(部屋立ち上げ・器械展開・麻酔導入)。</p>
   </section>
 
   <section>
-    <h2><span class="num">04</span>並行タイムライン — 時間内 / 時間外(一般論)</h2>
-    <p class="sub"><b>参集にかかる時間は時間帯で全く違う</b>。時間内(参集ほぼ即時)と時間外(自宅からの参集待ち)で、差=「参集時間」がそのままDDIの差になる。<b>貴施設は常に時間外型 → 実運用は §10。</b></p>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>シナリオ</th><th>参集(呼出→到着)</th><th>DDI(宣言→娩出)</th><th>律速段階</th></tr></thead>
-        <tbody>
-          <tr><td><b>時間内(スタッフ院内)</b></td><td>ほぼ即時</td><td><b style="color:var(--mile)">≈17–20分</b> 達成可能</td><td>搬送・麻酔手技・器械展開</td></tr>
-          <tr><td><b>時間外(全員オンコール)</b>=貴施設</td><td>自宅から15–30分</td><td><b style="color:var(--crit)">≈35–45分</b> 30分超過</td><td>参集+到着後の部屋立ち上げ・器械展開</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="scn"><span class="tg in">時間内</span>日勤帯 — 参集ほぼ即時(搬送・麻酔手技が律速)</p>
-    <div class="diagram">
-      <pre class="mermaid">
-gantt
-    title 【時間内】日勤帯 — 参集ほぼ即時
-    dateFormat HH:mm
-    axisFormat %M分
-    section 指令
-    グレードA宣言 T+0            :milestone, 00:00, 0m
-    section 産科・病棟
-    患者準備(静脈路・体位・酸素) :active, 00:00, 5m
-    手術室へ搬送                  :crit, 00:05, 5m
-    section 手術室・麻酔科
-    部屋確保・器械展開            :00:00, 8m
-    麻酔科医参集(院内)          :00:00, 3m
-    麻酔導入(RSI)               :crit, 00:10, 5m
-    section 執刀
-    執刀〜児娩出                  :crit, 00:15, 5m
-    児娩出 ≈T+20                  :milestone, 00:20, 0m
-    30分までの予備                :00:20, 10m
-    section 検査・輸血
-    採血・交差適合試験            :00:05, 25m
-      </pre>
-    </div>
-
-    <p class="scn"><span class="tg out">時間外</span>夜間・休日(全員オンコール)— 参集がクリティカルパス</p>
-    <div class="diagram">
-      <pre class="mermaid">
-gantt
-    title 【時間外】全員オンコール — 参集が律速
-    dateFormat HH:mm
-    axisFormat %M分
-    section 指令
-    グレードA宣言 T+0            :milestone, 00:00, 0m
-    section 参集(自宅→院内)
-    麻酔科医の到着               :crit, 00:00, 25m
-    手術室看護師の到着           :crit, 00:00, 20m
-    section 産科・病棟(先行)
-    患者準備                     :00:00, 5m
-    手術室へ搬送                 :00:05, 5m
-    section 手術室
-    麻酔導入(RSI)              :crit, 00:25, 5m
-    執刀〜児娩出                 :crit, 00:30, 5m
-    児娩出 ≈T+35(30分超過)     :milestone, 00:35, 0m
-      </pre>
-    </div>
-    <p class="cap">麻酔科医・手術室看護師の到着待ちがクリティカルパスを支配。患者準備・搬送を先行させても麻酔開始が参集完了まで動けず、娩出がT+35〜45に膨張して30分ルールを超過する。<b>貴施設の実データ版(全員オンコール・到着20分)の詳細タイムラインは §10 を参照。</b></p>
-  </section>
-
-  <section>
-    <h2><span class="num">05</span>緊急コール連絡系統 — 警備がかける参集コール(貴施設版)</h2>
+    <h2><span class="num">04</span>緊急コール連絡系統 — 警備がかける参集コール(貴施設)</h2>
     <p class="sub"><b>全員オンコール・当直なし。</b>院内にいるのは分娩対応の<b>産科医・助産師</b>と<b>警備</b>のみ。宣言は産科医、<b>参集コールは警備</b>が担当。産科医の「グレードA、参集コールお願いします」で警備が動く。</p>
     <div class="guardbox">
       <p class="lead">警備専用:①〜⑤に<b>上から順に電話</b>。1件つながらなくても<b>止まらず次へ</b>、最後にかけ直す。</p>
@@ -493,7 +438,7 @@ flowchart LR
     G --&gt; N3["③ 小児科医"]
     G --&gt; N4["④ 検査部"]
     G --&gt; N5["⑤ 放射線科"]
-    G --&gt; EV["電話後:エレベーター確保"]
+    G --&gt; EV["電話後:エレベーター2階確保"]
     classDef hub fill:#dff1f2,stroke:#0e7c86,stroke-width:2px,color:#0a4a50
     class OB,G hub
       </pre>
@@ -502,27 +447,100 @@ flowchart LR
   </section>
 
   <section>
-    <h2><span class="num">06</span>役割分担 — 誰が何をするか(貴施設7名+警備)</h2>
-    <p class="sub"><b>全員オンコール(当直なし)。</b>宣言時に院内にいるのは産科医・助産師・警備のみ、他は自宅から約20分で参集。各人の動きを固定しておくと「誰が何を」を考える時間が消える。</p>
+    <h2><span class="num">05</span>役割 × 時間 タイムライン(貴施設・時間外)</h2>
+    <div class="profile">
+      <b>前提:</b> 分娩 月2〜3件/<b>全員オンコール・当直なし</b>/宣言時に院内にいるのは分娩対応の産科医・助産師と警備のみ/他は自宅から<b>約20分で到着</b>/手術室=2階・産科病棟=4階。<b>縦=個人、横=時間経過。</b>各自が「いつ・何をするか」を読む表。
+    </div>
+    <p class="sub"><span style="color:var(--crit);font-weight:700">赤セル</span>=その人の要となる動作。<span style="background:var(--panel-2);padding:1px 6px;border-radius:4px">灰色</span>=参集中(自宅→院内)。現実的な娩出は <b>T+35〜38</b>。</p>
     <div class="tbl">
-      <table>
-        <thead><tr><th>担当</th><th>在/参集</th><th>宣言〜到着(T+0〜20)</th><th>到着後〜娩出</th></tr></thead>
+      <table class="swim">
+        <thead>
+          <tr>
+            <th class="who">担当</th>
+            <th class="tcol">T+0<br>宣言</th>
+            <th class="tcol">T+0〜10<br>院内先行</th>
+            <th class="tcol">T+10〜20<br>参集待ち</th>
+            <th class="tcol">T+20〜31<br>到着→準備</th>
+            <th class="tcol">T+31〜33<br>導入完了</th>
+            <th class="tcol">T+33〜38<br>執刀→娩出</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td><b>産婦人科医 ×1</b>(宣言者)</td><td>在(分娩対応)</td><td>宣言・母児評価・静脈路/酸素・搬送付添・消毒/ドレープ</td><td><b>第1術者・執刀・児娩出</b></td></tr>
-          <tr><td><b>助産師 ×1</b></td><td>在(分娩対応)</td><td>母体モニタ・EV確保連絡・4F→2F搬送・家族対応</td><td>児受け取り・記録</td></tr>
-          <tr><td><b>警備</b></td><td>在(院内)</td><td><b>参集コール(§05)・EV確保</b></td><td>動線確保</td></tr>
-          <tr><td><b>麻酔科医 ×1</b></td><td>オンコール 約20分</td><td>(参集中)</td><td>麻酔器チェック→<b>全身麻酔RSI</b>・気道・循環</td></tr>
-          <tr><td><b>手術室ナース ×2</b></td><td>オンコール 約20分</td><td>(参集中)</td><td><b>部屋立ち上げ・器械展開・カウント</b>→①器械出し ②外回り</td></tr>
-          <tr><td><b>外科応援 ×1</b></td><td>オンコール 約20分</td><td>(参集中)</td><td>手洗い→<b>第2術者</b>(開腹補助・止血)</td></tr>
-          <tr><td><b>小児科 ×1</b></td><td>オンコール 約20分</td><td>(参集中)</td><td>ウォーマー予熱→<b>新生児蘇生(NCPR)</b></td></tr>
+          <tr>
+            <td class="who">産科医<small>在院・宣言者</small></td>
+            <td class="hot"><b>グレードA宣言</b>・時刻記録・警備へ「参集コール」</td>
+            <td>母児評価・静脈路/酸素・搬送付添</td>
+            <td>手術室で消毒・ドレープ準備</td>
+            <td>手洗い・術野準備</td>
+            <td>タイムアウト</td>
+            <td class="hot"><b>執刀・児娩出</b>→胎盤/止血/閉腹</td>
+          </tr>
+          <tr>
+            <td class="who">助産師<small>在院</small></td>
+            <td>母体対応開始</td>
+            <td><b>母体モニタ・EV確保連絡・4F→2F搬送</b>・家族対応</td>
+            <td>手術室で受け入れ・記録</td>
+            <td>児受け取り準備・記録</td>
+            <td>記録</td>
+            <td class="hot"><b>児受け取り→小児科へ</b>・記録</td>
+          </tr>
+          <tr>
+            <td class="who">警備<small>在院</small></td>
+            <td>「参集コール」指示を受ける</td>
+            <td class="hot"><b>参集コール①〜⑤</b>→<b>EV2階確保</b></td>
+            <td>不通先へかけ直し・動線確保</td>
+            <td>動線確保</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="who">手術室看護師1<small>器械・オンコール</small></td>
+            <td class="mut" colspan="3">参集中(自宅→ 約20分で到着)</td>
+            <td class="hot">手洗い・<b>簡易セット展開・器械カウント</b></td>
+            <td>カウント最終確認</td>
+            <td class="hot"><b>器械出し</b></td>
+          </tr>
+          <tr>
+            <td class="who">手術室看護師2<small>外回り・オンコール</small></td>
+            <td class="mut" colspan="3">参集中(自宅→ 約20分で到着)</td>
+            <td class="hot"><b>部屋立ち上げ</b>(点灯・電気メス・吸引・モニタ)・薬剤/患者準備</td>
+            <td>タイムアウト進行</td>
+            <td>外回り・記録・出血/輸血対応</td>
+          </tr>
+          <tr>
+            <td class="who">麻酔科<small>オンコール</small></td>
+            <td class="mut" colspan="3">参集中(自宅→ 約20分で到着)</td>
+            <td class="hot">麻酔器チェック・RSI準備→<b>麻酔導入(RSI)</b>・気道確保</td>
+            <td>循環管理・タイムアウト</td>
+            <td>麻酔・循環管理</td>
+          </tr>
+          <tr>
+            <td class="who">小児科<small>オンコール</small></td>
+            <td class="mut" colspan="3">参集中(自宅→ 約20分で到着)</td>
+            <td><b>ウォーマー予熱・蘇生準備</b></td>
+            <td>待機</td>
+            <td class="hot"><b>新生児蘇生(NCPR)</b></td>
+          </tr>
+          <tr>
+            <td class="who">外科応援<small>第2術者・オンコール</small></td>
+            <td class="mut" colspan="3">参集中(自宅→ 約20分で到着)</td>
+            <td>手洗い</td>
+            <td>術野準備・タイムアウト</td>
+            <td class="hot"><b>第2術者</b>(開腹補助・止血)</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="cap">⚠ <b>助産師1名に母体対応・搬送・記録・新生児受け取りが集中</b>。連絡は警備に任せ、児受け取りは小児科到着後に引き継ぐ。産科医・助産師が分娩で在院していない時間帯は、両名の参集(約20分)が宣言前に加わる。</p>
+    <p class="cap"><b>読み方:</b>在院の3名(産科医・助産師・警備)は T+0 から動く。オンコールの5名は約20分で到着し、<b>そこから</b>部屋立ち上げ・器械展開・麻酔準備を始める。到着後の準備に10〜15分かかるため、麻酔導入は T+27前後、娩出は T+35〜38。</p>
+    <p class="cap"><b>他施設の目安:</b>執刀〜児娩出は文献上 5〜10分。手術室入室〜執刀は、スタッフ院内・部屋準備済なら10〜15分。夜間に看護師が到着してから部屋立ち上げ・器械展開・カウントを行う貴施設では、到着から執刀まで概ね10〜15分。</p>
+    <div class="summary">
+      <p class="h">唯一の現実的短縮策</p>
+      <p>「グレードBになりそう」な段階での<b>早期予告コール</b>(宣言前にオンコール者を起動しておけば、宣言時点で既に院内 or 到着間近にできる)。これだけが「到着20分」を実質的に前倒しできる。参集コールの手順は §04、物品は §06。</p>
+    </div>
   </section>
 
   <section>
-    <h2><span class="num">07</span>物品準備チェックリスト — もれなく</h2>
+    <h2><span class="num">06</span>物品準備チェックリスト — もれなく</h2>
     <p class="sub">「探す時間」をゼロにするため、下記はあらかじめ<b>セット化</b>して定位置に常備し、宣言と同時に展開する。</p>
 
     <p class="grp"><span class="gi">A</span>母体・手術(産科)</p>
@@ -573,7 +591,7 @@ flowchart LR
   </section>
 
   <section>
-    <h2><span class="num">08</span>律速段階(ボトルネック)はどこか</h2>
+    <h2><span class="num">07</span>律速段階(ボトルネック)はどこか</h2>
     <p class="sub">固定時間の手術手技ではなく、<b>「宣言→手術室で執刀できる状態になるまで」に人と部屋と器械が揃うか</b>が律速。</p>
     <div class="bn">
       <div class="item">
@@ -583,12 +601,12 @@ flowchart LR
       <div class="item two">
         <div class="rank"><span class="medal">🥈</span><h3>看護師到着後の「部屋立ち上げ・器械展開」(見落とされやすい)</h3></div>
         <p>夜間は手術室が消灯・未準備のことが多く、到着した看護師が部屋を立ち上げ器械を展開・カウントする。簡易セット化しても<b>到着から執刀可能まで概ね10〜15分</b>。</p>
-        <p class="fix"><b>対策 ▸</b> グレードA専用の簡易セット(§07)を定位置常備・部屋立ち上げ手順の一枚化・定期シミュレーションで実測。</p>
+        <p class="fix"><b>対策 ▸</b> グレードA専用の簡易セット(§06)を定位置常備・部屋立ち上げ手順の一枚化・定期シミュレーションで実測。</p>
       </div>
       <div class="item three">
         <div class="rank"><span class="medal">🥉</span><h3>患者搬送(4F→2F)</h3></div>
         <p>エレベーター待ち・縦搬送が固定的ロス。</p>
-        <p class="fix"><b>対策 ▸</b> 警備がEVを確保(§05)、患者先行搬送。麻酔は原則RSI(区域麻酔の穿刺失敗は5〜10分ロス)。</p>
+        <p class="fix"><b>対策 ▸</b> 警備がEVを確保(§04)、患者先行搬送。麻酔は原則RSI(区域麻酔の穿刺失敗は5〜10分ロス)。</p>
       </div>
     </div>
     <div class="summary">
@@ -599,11 +617,11 @@ flowchart LR
   </section>
 
   <section>
-    <h2><span class="num">09</span>DDI短縮に有効とされる施策</h2>
+    <h2><span class="num">08</span>DDI短縮に有効とされる施策</h2>
     <p class="sub">施設報告・シミュレーション研究より。</p>
     <ol class="measures">
-      <li><b>参集コールの単純化</b>(警備が定型で発信・§05)── 連絡を2分以内に。</li>
-      <li><b>グレードA専用の手術セット・薬剤パッケージ</b>の常備 ── 器械展開の待ち時間を最小化(§07)。</li>
+      <li><b>参集コールの単純化</b>(警備が定型で発信・§04)── 連絡を2分以内に。</li>
+      <li><b>グレードA専用の手術セット・薬剤パッケージ</b>の常備 ── 器械展開の待ち時間を最小化(§06)。</li>
       <li><b>省略手順の明文化</b> ── 更衣不要・剃毛・膀胱カテーテル・文書同意を娩出の前提としない。</li>
       <li><b>原則 全身麻酔(RSI)のプロトコル化。</b></li>
       <li><b>定期的な多職種シミュレーション訓練とデブリーフィング</b> ── 実測DDIを継続モニタリング(稀少なので特に重要)。</li>
@@ -613,86 +631,22 @@ flowchart LR
   </section>
 
   <section>
-    <h2><span class="num">10</span>自施設 詳細タイムライン(時間外・全員オンコール・到着20分)</h2>
-    <div class="profile">
-      <b>前提:</b> 分娩 月2〜3件/<b>全員オンコール・当直なし</b>/宣言時に院内にいるのは分娩対応の産科医・助産師と警備のみ/他は自宅から約20分で参集/手術室=2階・産科病棟=4階。役割は §06、参集コールは §05。
-    </div>
-    <p class="sub">①警備が参集コール(§05)、②在院の産科医・助産師が母体準備と搬送を先行、③到着した各人が<b>部屋立ち上げ・器械展開</b>を行い準備 → 娩出。<b>到着20分+到着後の準備10〜15分</b>が乗るため、現実的な娩出は <b>T+35〜38</b>。</p>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>時刻</th><th>担当</th><th>動き</th></tr></thead>
-        <tbody>
-          <tr><td><b>T+0</b></td><td>産婦人科医</td><td><b>グレードA宣言</b>(母児評価済)。助産師・警備へ即指示。時刻を記録</td></tr>
-          <tr><td>T+0〜1</td><td>警備</td><td><b>参集コール開始</b>(手術室NS→麻酔科→小児科→検査部→放射線科)</td></tr>
-          <tr><td>T+0〜3</td><td>産科医・助産師</td><td>静脈路確保・母体モニタ・酸素、家族へ一言</td></tr>
-          <tr><td>T+3〜10</td><td>助産師</td><td><b>EV確保 → 4F→2F 患者搬送</b> → 手術台へ</td></tr>
-          <tr><td>T+10〜18</td><td>産科医</td><td>手術室で消毒・ドレープ準備(できる範囲まで先行)</td></tr>
-          <tr><td><b>T+20</b></td><td>麻酔科・NS×2・小児科・外科応援</td><td><b>院内到着</b>(自宅から約20分)</td></tr>
-          <tr><td><b>T+20〜32</b></td><td>手術室NS×2</td><td><b>部屋立ち上げ</b>(点灯・電気メス・吸引・器械台)+<b>器械展開・カウント</b>(約10〜15分)</td></tr>
-          <tr><td>T+20〜27</td><td>麻酔科医</td><td>麻酔器チェック・RSI薬剤準備</td></tr>
-          <tr><td>T+20〜25</td><td>小児科医</td><td>ウォーマー予熱・蘇生準備</td></tr>
-          <tr><td><b>T+27〜31</b></td><td>麻酔科医</td><td><b>麻酔導入(RSI)</b></td></tr>
-          <tr><td>T+31〜33</td><td>全員</td><td>器械カウント完了・最終ドレープ・タイムアウト</td></tr>
-          <tr><td><b>T+33〜38</b></td><td>産科医+外科応援</td><td><b>執刀 → 👶 児娩出</b>(執刀〜娩出 5〜10分)</td></tr>
-          <tr><td>以降</td><td>産科医</td><td>胎盤娩出・止血・閉腹(必要時 輸血)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="diagram">
-      <pre class="mermaid">
-gantt
-    title 【自施設・時間外】宣言→約20分で参集→到着後に部屋立ち上げ・器械展開→娩出 T+35〜38
-    dateFormat HH:mm
-    axisFormat %M分
-    section 産科医 在院 宣言者
-    グレードA宣言                :milestone, 00:00, 0m
-    静脈路・モニタ・酸素          :00:00, 3m
-    消毒・ドレープ準備            :00:10, 8m
-    section 警備
-    参集コール5件                :crit, 00:00, 3m
-    EV確保                       :00:00, 3m
-    section 助産師 在院
-    4F-2F 患者搬送               :00:03, 7m
-    section 参集 自宅から約20分
-    麻酔科・NS2名・小児科・外科 到着 :crit, 00:00, 20m
-    section 手術室 到着後
-    部屋立ち上げ・器械展開・カウント :crit, 00:20, 12m
-    麻酔器チェック・RSI準備        :00:20, 7m
-    麻酔導入 RSI                  :crit, 00:27, 4m
-    カウント完了・タイムアウト     :00:31, 2m
-    執刀〜児娩出                  :crit, 00:33, 5m
-    児娩出 T+35〜38              :milestone, 00:38, 0m
-      </pre>
-    </div>
-    <p class="cap"><b>他施設の目安:</b>執刀〜児娩出は文献上 5〜10分。手術室入室〜執刀は、スタッフ院内・部屋準備済なら10〜15分。<b>夜間に看護師が到着してから部屋立ち上げ・器械展開・カウントを行う貴施設では、到着から執刀まで概ね10〜15分</b>。したがって到着20分+準備12〜15分で娩出は <b>T+35〜38</b> が現実値。</p>
-
-    <div class="summary">
-      <p class="h">唯一の現実的短縮策</p>
-      <p>「グレードBになりそう」な段階での<b>早期予告コール</b>(宣言前にオンコール者を起動しておけば、宣言時点で既に院内 or 到着間近にできる)。これだけが到着20分を実質的に前倒しできる。参集コールの手順は §05、役割は §06。</p>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="num">11</span>主な参考資料</h2>
+    <h2><span class="num">09</span>主な参考資料</h2>
     <div class="sources">
       <a href="https://hospital.city.sendai.jp/wp-content/uploads/2024/01/f29b34faab868d64286f28530382a97f.pdf">仙台市立病院医誌 43: 17-23, 2023 — 超緊急帝王切開のDDI後ろ向きコホート(平均17.4分)</a>
-      <a href="https://hama-med.repo.nii.ac.jp/record/3554/files/jsog_9_1_22.pdf">静岡産科婦人科学会誌 — 当院における超緊急帝王切開術の現状と課題</a>
+      <a href="https://hama-med.repo.nii.ac.jp/record/3554/files/jsog_9_1_22.pdf">静岡産科婦人科学会誌 — 当院における超緊急帝王切開術の現状と課題(浜松医大)</a>
       <a href="https://tyuushi-obgyn.jp/kikanshi/vol70_no1/pdf/24.pdf">現代産婦人科 Vol.70 No.1, 2021 — Grade A対応マニュアルの導入とその後の検討</a>
-      <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409103278">臨床婦人科産科 67巻2号 — 超緊急(グレードA)帝王切開術</a>
-      <a href="https://webview.isho.jp/journal/detail/abs/10.11477/mf.1409211189">臨床婦人科産科 78巻4号 — 迅速な超緊急帝王切開を実現するためには何が必要か</a>
-      <a href="https://www.jstage.jst.go.jp/article/jjsca/41/1/41_78/_article/-char/ja/">日本臨床麻酔学会誌 41巻1号 — 超緊急帝王切開のシミュレーショントレーニング</a>
       <a href="https://www.jstage.jst.go.jp/article/jjsca/42/1/42_57/_article/-char/ja/">日本臨床麻酔学会誌 42巻1号 — グレードA帝王切開術の総論(適応・体制・工夫)</a>
       <a href="https://www.jstage.jst.go.jp/article/jjsca/41/1/41_66/_pdf">日本臨床麻酔学会誌 41巻1号 — 麻酔科医が知っておくべき最低限の知識(RSI薬剤・準備)</a>
       <a href="https://tokyobay-mc.jp/nursing_blog/web03_20/">東京ベイ・浦安市川医療センター — グレードA帝王切開シミュレーション(役割分担)</a>
       <a href="https://gunma-obgyn.jp/information/blog/949/">群馬大学 産科婦人科 — グレードA帝王切開 院内シミュレーション</a>
-      <a href="https://y-anesth.jp/wp-content/uploads/masuikamanyuaru-ver.3.02.pdf">山梨大学医学部附属病院 麻酔科診療マニュアル(緊急一斉放送コールの運用)</a>
       <a href="https://www.kansaih.johas.go.jp/sanka_news/%E3%82%B0%E3%83%AC%E3%83%BC%E3%83%89a%EF%BC%88%E8%B6%85%E7%B7%8A%E6%80%A5%E5%B8%9D%E7%8E%8B%E5%88%87%E9%96%8B%E8%A1%93%EF%BC%89%E8%A8%93%E7%B7%B4%E5%AE%9F%E6%96%BD%E5%A0%B1%E5%91%8A">関西ろうさい病院 — グレードA(超緊急帝王切開術)訓練実施報告</a>
     </div>
     <div class="note">
       <span class="ic">⚠︎</span>
-      <span>本資料は院内体制整備・教育・シミュレーション訓練の参考用です。時間設定は「30分ルール」に基づく標準モデルであり、実際の診療は各施設のプロトコル、産婦人科診療ガイドライン、および担当医の判断に従ってください。</span>
+      <span>本資料は院内体制整備・教育・シミュレーション訓練の参考用です。時間はモデル値であり、実際の診療は各施設のプロトコル、産婦人科診療ガイドライン、および担当医の判断に従ってください。</span>
     </div>
   </section>
 
-  <footer>帝王切開グレードA タイムライン資料 · Decision-to-Delivery Interval モデル</footer>
+  <footer>帝王切開グレードA タイムライン資料 · 役割 × 時間モデル(全員オンコール)</footer>
 </div>
