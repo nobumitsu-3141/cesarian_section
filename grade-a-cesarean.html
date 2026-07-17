@@ -163,6 +163,11 @@
   }
   .diagram pre.mermaid { margin: 0; background: transparent; text-align: center; min-width: 560px; }
   .cap { font-size: 12.5px; color: var(--ink-faint); margin: 10px 2px 0; }
+  .scn { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font-weight: 750; font-size: 15.5px; letter-spacing: -.01em; }
+  .scn .tg { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 6px; letter-spacing: .03em; white-space: nowrap; }
+  .tg.in { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
+  .tg.out { background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-line); }
+  .tg.fix { background: var(--mile-bg); color: var(--mile); border: 1px solid var(--mile-line); }
 
   /* Bottleneck cards */
   .bn { display: grid; gap: 14px; margin-top: 6px; }
@@ -377,35 +382,90 @@ flowchart TD
   </section>
 
   <section>
-    <h2><span class="num">04</span>並行タイムライン(クリティカルパス)</h2>
-    <p class="sub">同時に走る各部署の動きをガントで。<span style="color:var(--crit);font-weight:700">crit(赤)</span>がDDIを律速するクリティカルパス。</p>
+    <h2><span class="num">04</span>並行タイムライン — 時間内 / 時間外</h2>
+    <p class="sub"><b>参集にかかる時間は時間帯で全く違う</b>ため、1本のガントでは実態を表せない。時間内(参集ほぼ即時)と時間外(自宅からの参集待ち)を分け、両者の差=「参集時間」がそのままDDIの差になることを示す。</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>シナリオ</th><th>参集(呼出→到着)</th><th>DDI(宣言→娩出)</th><th>律速段階</th></tr></thead>
+        <tbody>
+          <tr><td><b>時間内(日勤帯)</b></td><td>院内・ほぼ即時</td><td><b style="color:var(--mile)">≈17–20分</b> 達成可能</td><td>搬送・麻酔手技・部屋の明け渡し</td></tr>
+          <tr><td><b>時間外・緩和策なし</b></td><td>自宅から15–30分</td><td><b style="color:var(--crit)">≈35–45分</b> 30分超過</td><td>麻酔科医/手術室看護師の参集</td></tr>
+          <tr><td><b>時間外・緩和策あり</b></td><td>院内当直+段階的準備</td><td><b style="color:var(--mile)">≈20–28分</b> 30分以内</td><td>搬送・麻酔手技</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="scn"><span class="tg in">時間内</span>日勤帯 — 参集ほぼ即時(搬送・麻酔手技が律速)</p>
     <div class="diagram">
       <pre class="mermaid">
 gantt
-    title グレードA帝王切開 並行タイムライン(30分ルール標準モデル)
+    title 【時間内】日勤帯 — 参集ほぼ即時
     dateFormat HH:mm
     axisFormat %M分
     section 指令
     グレードA宣言 T+0            :milestone, 00:00, 0m
     section 産科・病棟
     患者準備(静脈路・体位・酸素) :active, 00:00, 5m
-    口頭同意・家族説明(並行)     :00:00, 5m
     手術室へ搬送                  :crit, 00:05, 5m
-    section 手術室
-    部屋確保・器械展開            :00:00, 10m
-    section 麻酔科
-    参集・麻酔準備                :crit, 00:00, 10m
+    section 手術室・麻酔科
+    部屋確保・器械展開            :00:00, 8m
+    麻酔科医参集(院内)          :00:00, 3m
     麻酔導入(RSI)               :crit, 00:10, 5m
-    section 小児科・NICU
-    蘇生チーム参集・蘇生台準備    :00:00, 15m
     section 執刀
     執刀〜児娩出                  :crit, 00:15, 5m
-    30分ルールまでの予備            :00:20, 10m
+    児娩出 ≈T+20                  :milestone, 00:20, 0m
+    30分までの予備                :00:20, 10m
     section 検査・輸血
     採血・交差適合試験            :00:05, 25m
       </pre>
     </div>
-    <p class="cap">執刀〜娩出と麻酔導入手技は技術的にほぼ固定。短縮余地は「参集」と「搬送」に集中している。</p>
+
+    <p class="scn"><span class="tg out">時間外</span>夜間・休日 · 緩和策なし — 参集がクリティカルパス</p>
+    <div class="diagram">
+      <pre class="mermaid">
+gantt
+    title 【時間外】緩和策なし — 参集が律速
+    dateFormat HH:mm
+    axisFormat %M分
+    section 指令
+    グレードA宣言 T+0            :milestone, 00:00, 0m
+    section 参集(自宅→院内)
+    麻酔科医の到着               :crit, 00:00, 25m
+    手術室看護師の到着           :crit, 00:00, 20m
+    section 産科・病棟(先行)
+    患者準備                     :00:00, 5m
+    手術室へ搬送                 :00:05, 5m
+    section 手術室
+    麻酔導入(RSI)              :crit, 00:25, 5m
+    執刀〜児娩出                 :crit, 00:30, 5m
+    児娩出 ≈T+35(30分超過)     :milestone, 00:35, 0m
+      </pre>
+    </div>
+    <p class="cap">麻酔科医・手術室看護師の到着待ちがクリティカルパスを支配。患者準備・搬送を先行させても麻酔開始が参集完了まで動けず、娩出がT+35〜45に膨張して30分ルールを超過する。</p>
+
+    <p class="scn"><span class="tg fix">対策後</span>時間外 · 緩和策あり — 30分以内に回復</p>
+    <div class="diagram">
+      <pre class="mermaid">
+gantt
+    title 【時間外】緩和策あり — 30分以内に回復
+    dateFormat HH:mm
+    axisFormat %M分
+    section 指令
+    グレードA宣言 T+0            :milestone, 00:00, 0m
+    section 参集(短縮)
+    麻酔科医(院内当直)         :00:00, 3m
+    手術室看護師(院内当直)     :00:00, 3m
+    section 産科・病棟
+    患者準備                     :00:00, 5m
+    手術室へ搬送(先行)         :crit, 00:05, 5m
+    section 手術室
+    麻酔導入(RSI)              :crit, 00:10, 5m
+    執刀〜児娩出                 :crit, 00:15, 5m
+    児娩出 ≈T+20                 :milestone, 00:20, 0m
+    予備                         :00:20, 10m
+      </pre>
+    </div>
+    <p class="cap"><b style="color:var(--mile)">院内当直化</b>・<b style="color:var(--mile)">患者の先行搬送(麻酔準備と完全並行)</b>・<b style="color:var(--mile)">当直産科医が2人目を待たず開始</b>で参集の律速を解消。娩出はT+20前後に戻り、時間外こそ体制整備の効果が最大。</p>
   </section>
 
   <section>
